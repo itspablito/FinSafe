@@ -1,0 +1,560 @@
+/* "Mis movimientos" (05) y "Nuevo movimiento" (06): reutiliza Dashboard.css */
+
+/* ---------- Móvil (por defecto) ---------- */
+.mov-mas {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 3px;
+  background: var(--azul);
+  border-radius: 14px;
+  color: #fff;
+}
+
+/* En móvil solo se muestra el selector de mes */
+.movimientos .dash-acciones .boton-contorno:not(.selector-mes) {
+  display: none;
+}
+
+.mov-presupuesto {
+  padding: 20px 20px 18px;
+  background: var(--azul-claro);
+  border-radius: 18px;
+}
+
+.mov-presupuesto-titulo {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.mov-presupuesto-fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.mov-presupuesto-fila strong {
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mov-presupuesto-fila span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.mov-presupuesto .barra {
+  height: 7px;
+  margin-top: 12px;
+}
+
+.mov-presupuesto-nota {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.mov-herramientas h2 {
+  display: none;
+}
+
+.mov-buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 47px;
+  padding: 0 14px;
+  background: var(--fondo-suave);
+  border-radius: 12px;
+  color: var(--texto-suave);
+}
+
+.mov-buscador svg {
+  flex: none;
+}
+
+.mov-buscador input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--texto);
+}
+
+.mov-buscador input::placeholder {
+  color: var(--texto-suave);
+}
+
+.mov-buscador:focus-within {
+  box-shadow: 0 0 0 2px var(--azul-pista);
+}
+
+.mov-buscador-filtro {
+  display: flex;
+}
+
+.mov-filtros {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mov-filtros button {
+  height: 35px;
+  padding: 0 16px;
+  background: var(--fondo-suave);
+  border: none;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.mov-filtros button.activo {
+  background: var(--azul);
+  font-weight: 600;
+  color: #fff;
+}
+
+.mov-vacio a {
+  font-weight: 500;
+}
+
+.mov-dia {
+  margin: 20px 0 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+
+.mov-dias .lista-movil {
+  margin-top: 10px;
+}
+
+.mov-pie-movil {
+  margin-top: 18px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.mov-ver-mas {
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--azul);
+}
+
+.mov-pie {
+  display: none;
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .mov-mas,
+  .mov-presupuesto,
+  .mov-dias {
+    display: none;
+  }
+
+  .movimientos .dash-acciones .boton-contorno:not(.selector-mes) {
+    display: inline-flex;
+  }
+
+  .mov-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 0 23px;
+  }
+
+  .mov-herramientas h2 {
+    display: block;
+    flex-basis: 100%;
+    margin-bottom: 8px;
+  }
+
+  .mov-buscador {
+    flex: 0 1 365px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .mov-buscador input {
+    font-size: 12px;
+  }
+
+  .mov-buscador-filtro {
+    display: none;
+  }
+
+  .mov-filtros {
+    margin: 0 0 0 auto;
+  }
+
+  .mov-filtros button,
+  .mov-filtros button.activo {
+    width: 88px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .mov-filtros button.activo {
+    background: var(--azul-claro);
+    font-weight: 600;
+    color: var(--azul);
+  }
+
+  .mov-vacio {
+    padding: 0 23px;
+  }
+
+  .mov-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .mov-pie p {
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  .mov-pie .boton-primario {
+    width: 200px;
+  }
+}
+
+/* ---------- Nuevo movimiento (06) ---------- */
+.nuevo {
+  max-width: 1104px;
+}
+
+.nuevo-volver {
+  display: inline-flex;
+  margin: 8px 0 0 -2px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--texto);
+}
+
+.nuevo-cabecera h1 {
+  margin-top: 22px;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nuevo-cabecera p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.nuevo-cuerpo {
+  margin-top: 26px;
+}
+
+.nuevo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.nuevo-form .alerta-error {
+  margin-bottom: -4px;
+}
+
+/* Gasto | Ingreso */
+.segmentado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  height: 46px;
+  padding: 4px;
+  background: var(--fondo-suave);
+  border-radius: 12px;
+}
+
+.segmentado button {
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.segmentado button.activo {
+  background: var(--azul);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Bloque del importe */
+.importe {
+  display: block;
+  padding: 18px 20px 16px;
+  background: var(--azul-claro);
+  border: 1px solid transparent;
+  border-radius: 18px;
+  cursor: text;
+}
+
+.importe:focus-within {
+  border-color: var(--azul);
+}
+
+.importe--error {
+  border-color: #fda29b;
+}
+
+.importe-etiqueta {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.importe-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.importe-fila input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--texto);
+}
+
+.importe-fila input::placeholder {
+  color: #98a2b3;
+}
+
+.importe-moneda {
+  flex: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: pre;
+  color: var(--azul);
+}
+
+.importe-nota {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b42318;
+}
+
+.nuevo-fila {
+  display: grid;
+  gap: 19px;
+}
+
+/* Fecha con icono a la derecha, mismo aspecto que .campo-caja input */
+.campo-control {
+  position: relative;
+}
+
+.campo .campo-control input {
+  width: 100%;
+  height: 54px;
+  padding: 0 48px 0 15px;
+  appearance: none;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  outline: none;
+}
+
+.campo .campo-control input:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-claro);
+}
+
+/* El calendario nativo ocupa todo el campo (el icono es el del diseño) */
+.campo-control input[type='date']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.campo-control-icono {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: flex;
+  color: var(--texto-suave);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.campo--error .campo-control input {
+  border-color: #fda29b;
+}
+
+.nuevo-acciones {
+  display: flex;
+  margin-top: 6px;
+}
+
+.nuevo-acciones .boton-secundario {
+  display: none;
+}
+
+.nuevo-acciones .boton-primario {
+  flex: 1;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.nuevo-aside {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .nuevo-volver {
+    display: none;
+  }
+
+  .nuevo-cabecera h1 {
+    margin-top: 0;
+    font-size: 30px;
+  }
+
+  .nuevo-cabecera p {
+    margin-top: 7px;
+    font-size: 14px;
+  }
+
+  .nuevo-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 704fr) minmax(280px, 376fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 44px;
+  }
+
+  .nuevo-form {
+    gap: 24px;
+    padding: 27px;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+  }
+
+  .importe {
+    padding: 20px 24px;
+    border-radius: 16px;
+  }
+
+  .importe-fila input {
+    font-size: 36px;
+  }
+
+  .nuevo-fila {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .nuevo-acciones {
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--borde);
+  }
+
+  .nuevo-acciones .boton-secundario {
+    display: inline-flex;
+    width: 130px;
+  }
+
+  .nuevo-acciones .boton-primario {
+    flex: none;
+    width: 192px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .nuevo-aside {
+    display: block;
+    padding: 24px;
+    background: var(--azul-claro);
+    border-radius: 18px;
+  }
+
+  .nuevo-aside-titulo {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+
+  .nuevo-aside-valor {
+    margin-top: 8px;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .nuevo-aside-restante {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--azul);
+  }
+
+  .nuevo-aside .barra {
+    height: 8px;
+    margin-top: 18px;
+  }
+
+  .nuevo-aside-nota {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+}
