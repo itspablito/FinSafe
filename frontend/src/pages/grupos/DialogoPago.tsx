@@ -2,12 +2,12 @@ import { useId, useState, type FormEvent } from 'react'
 import { grupoService } from '../../api/grupoService'
 import CampoFormulario from '../../components/CampoFormulario'
 import Dialogo from '../../components/Dialogo'
-import Icono from '../../components/Icono'
+import Selector from '../../components/Selector'
 import { useAuth } from '../../context/AuthContext'
 import type { DeudaSimplificada, Grupo } from '../../types'
-import { formatearMoneda, hoyIso } from '../../utils/formato'
+import { formatearMoneda, hoyIso, simboloMoneda } from '../../utils/formato'
+import { alTeclearImporte, importeATexto, leerImporte } from '../../utils/importe'
 import { nombreCorto, primerNombre } from '../../utils/grupos'
-import { leerMonto } from '../../utils/validacion'
 
 interface Props {
   grupo: Grupo
@@ -30,7 +30,7 @@ export default function DialogoPago({ grupo, deudas, onCerrar, onGuardado }: Pro
     (a, b) => Number(b.deudorId === yo || b.acreedorId === yo) - Number(a.deudorId === yo || a.acreedorId === yo),
   )
   const [indice, setIndice] = useState(0)
-  const [importe, setImporte] = useState(() => (opciones[0] ? formatearMoneda(opciones[0].monto) : ''))
+  const [importe, setImporte] = useState(() => (opciones[0] ? importeATexto(opciones[0].monto) : ''))
   const [error, setError] = useState<string>()
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
@@ -44,7 +44,7 @@ export default function DialogoPago({ grupo, deudas, onCerrar, onGuardado }: Pro
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
-    const monto = leerMonto(importe)
+    const monto = leerImporte(importe)
     if (monto === null || monto <= 0) return setError('Escribe un importe mayor que cero.')
     if (monto > deuda.monto + 0.004) return setError(`No puede superar ${formatearMoneda(deuda.monto)}.`)
     setError(undefined)
@@ -80,32 +80,24 @@ export default function DialogoPago({ grupo, deudas, onCerrar, onGuardado }: Pro
         )}
         <div className="campo">
           <label htmlFor={idDeuda}>Pago pendiente</label>
-          <div className="campo-caja campo-control">
-            <select
+          <div className="campo-caja">
+            <Selector
               id={idDeuda}
-              value={indice}
-              onChange={(e) => {
-                const i = Number(e.target.value)
+              valor={indice}
+              opciones={opciones.map((d, i) => ({ valor: i, etiqueta: etiqueta(d) }))}
+              onCambiar={(i) => {
                 setIndice(i)
-                setImporte(formatearMoneda(opciones[i].monto))
+                setImporte(importeATexto(opciones[i].monto))
               }}
-            >
-              {opciones.map((d, i) => (
-                <option key={`${d.deudorId}-${d.acreedorId}`} value={i}>
-                  {etiqueta(d)}
-                </option>
-              ))}
-            </select>
-            <span className="campo-control-icono">
-              <Icono nombre="down" tamano={20} />
-            </span>
+            />
           </div>
         </div>
         <CampoFormulario
-          etiqueta="Importe pagado"
+          etiqueta={`Importe pagado (${simboloMoneda()})`}
           inputMode="decimal"
+          autoComplete="off"
           value={importe}
-          onChange={(e) => setImporte(e.target.value)}
+          onChange={alTeclearImporte(importe, setImporte)}
           error={error}
           ayuda="Puede ser un pago parcial."
         />

@@ -3,6 +3,7 @@ import type { Transaccion } from '../types'
 import { claveMes, nombreMes } from '../utils/formato'
 import { exportarCsv, ultimosMeses, type Periodo } from '../utils/resumen'
 import Icono from './Icono'
+import Selector from './Selector'
 
 interface Props {
   periodo: Periodo
@@ -17,25 +18,21 @@ export default function AccionesPeriodo({ periodo, onCambiar, movimientos }: Pro
 
   return (
     <div className="dash-acciones">
-      <label className="boton-contorno selector-mes">
-        <select
-          value={`${periodo.anio}-${periodo.mes}`}
-          onChange={(e) => {
-            const [anio, mes] = e.target.value.split('-').map(Number)
+      <div className="selector-mes">
+        <Selector
+          variante="mes"
+          aria-label="Mes a consultar"
+          valor={`${periodo.anio}-${periodo.mes}`}
+          opciones={opciones.map((o) => ({
+            valor: `${o.anio}-${o.mes}`,
+            etiqueta: `${nombreMes(o.mes)} ${o.anio}`,
+          }))}
+          onCambiar={(v) => {
+            const [anio, mes] = v.split('-').map(Number)
             onCambiar({ anio, mes })
           }}
-          aria-label="Mes a consultar"
-        >
-          {opciones.map((o) => (
-            <option key={`${o.anio}-${o.mes}`} value={`${o.anio}-${o.mes}`}>
-              {nombreMes(o.mes)} {o.anio}
-            </option>
-          ))}
-        </select>
-        <span className="icono-select">
-          <Icono nombre="down" tamano={19} />
-        </span>
-      </label>
+        />
+      </div>
       <button className="boton-contorno" onClick={() => window.print()}>
         <Icono nombre="download" tamano={14} /> PDF
       </button>
