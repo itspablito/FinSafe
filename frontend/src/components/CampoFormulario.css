@@ -1,0 +1,75 @@
+/* Campo de formulario del diseño (login, registro, perfil) */
+.campo label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.campo-caja {
+  position: relative;
+  margin-top: 8px;
+}
+
+.campo input {
+  width: 100%;
+  height: 54px;
+  padding: 0 15px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo input[type='password'],
+.campo:has(.campo-ojo) input {
+  padding-right: 52px;
+}
+
+.campo input::placeholder {
+  color: var(--texto-suave);
+}
+
+.campo input:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-claro);
+}
+
+.campo-ojo {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--texto-suave);
+  transform: translateY(-50%);
+}
+
+.campo-nota {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.campo--error input {
+  border-color: #f04438;
+}
+
+.campo--error .campo-nota {
+  color: #b42318;
+}
+
+@media (min-width: 1024px) {
+  .campo-caja {
+    margin-top: 10px;
+  }
+}
