@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:integracion": "vitest run --config vitest.integracion.config.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

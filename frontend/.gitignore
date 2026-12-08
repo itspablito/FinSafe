@@ -1,0 +1,17 @@
+# Dependencias y compilados
+node_modules
+dist
+dist-ssr
+*.local
+
+# Registros
+logs
+*.log
+npm-debug.log*
+
+# Editores
+.idea
+.DS_Store
+
+# Cobertura de las pruebas (npm test)
+coverage
