@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { formatearEntrada, importeATexto, leerImporte, separadores } from './importe'
+import type { ChangeEvent } from 'react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { alTeclearImporte, formatearEntrada, importeATexto, leerImporte, separadores } from './importe'
 
 describe('separadores', () => {
   it('usa punto de miles y coma decimal en euros', () => {
@@ -77,5 +78,41 @@ describe('leerImporte', () => {
   it('devuelve null si el campo está vacío', () => {
     expect(leerImporte('', 'EUR')).toBeNull()
     expect(leerImporte('€', 'EUR')).toBeNull()
+  })
+})
+
+describe('alTeclearImporte', () => {
+  /** Simula el evento de React: el input ya trae el valor con lo tecleado */
+  function teclear(anterior: string, valor: string, cursor: number, inputType: string, data: string | null = null) {
+    const input = { value: valor, selectionStart: cursor, setSelectionRange: vi.fn() }
+    vi.stubGlobal('document', { activeElement: input })
+    const guardar = vi.fn()
+    const evento = { target: input, nativeEvent: { inputType, data } } as unknown as ChangeEvent<HTMLInputElement>
+    alTeclearImporte(anterior, guardar, 'EUR')(evento)
+    return { guardado: guardar.mock.calls[0][0], input }
+  }
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('formatea lo tecleado y recoloca el cursor', () => {
+    const { guardado, input } = teclear('100.000', '1000000', 7, 'insertText', '0')
+    expect(guardado).toBe('1.000.000')
+    expect(input.value).toBe('1.000.000')
+    expect(input.setSelectionRange).toHaveBeenCalledWith(9, 9)
+  })
+
+  it('al borrar un separador con retroceso borra la cifra anterior', () => {
+    // "1.000" con el cursor tras el punto: el retroceso quita el punto → se borra el 1
+    expect(teclear('1.000', '1000', 1, 'deleteContentBackward').guardado).toBe('0')
+  })
+
+  it('al borrar un separador con suprimir borra la cifra siguiente', () => {
+    expect(teclear('12.345', '12345', 2, 'deleteContentForward').guardado).toBe('1.245')
+  })
+
+  it('interpreta un valor pegado con decimales', () => {
+    expect(teclear('', '2500.5', 6, 'insertFromPaste', '2500.5').guardado).toBe('2.500,50')
+    expect(teclear('', '$ 1,500', 7, 'insertFromPaste', '$ 1,500').guardado).toBe('1.500')
+    expect(teclear('', 'abc', 3, 'insertFromPaste', 'abc').guardado).toBe('')
   })
 })

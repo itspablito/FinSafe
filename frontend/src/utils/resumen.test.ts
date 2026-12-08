@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { PresupuestoRespuesta, Transaccion } from '../types'
 import {
+  exportarCsv,
   notaPresupuesto,
   porcentajeUsado,
   resumirMes,
@@ -93,5 +94,29 @@ describe('presupuesto del mes', () => {
   it('indica cuánto viene de los grupos solo si hay gastos de grupo', () => {
     expect(notaPresupuesto(presupuesto({ gastoGrupos: 210 }))).toMatch(/utilizados · 210\s€ de grupos$/)
     expect(notaPresupuesto(presupuesto({ gastoGrupos: 0 }))).toMatch(/utilizados$/)
+  })
+})
+
+describe('exportarCsv', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('descarga un CSV con cabecera, comillas escapadas y BOM para Excel', async () => {
+    const enlace = { href: '', download: '', click: vi.fn() }
+    vi.stubGlobal('document', { createElement: () => enlace })
+    const crear = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:csv')
+    const liberar = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
+
+    exportarCsv([{ ...movimientos[1], descripcion: 'Alquiler "piso"' }], 'finsafe-2026-12.csv')
+
+    expect(enlace.download).toBe('finsafe-2026-12.csv')
+    expect(enlace.click).toHaveBeenCalled()
+    expect(liberar).toHaveBeenCalledWith('blob:csv')
+    const blob = crear.mock.calls[0][0] as Blob
+    // BOM UTF-8 (EF BB BF) al inicio para que Excel muestre bien las tildes; .text() lo quita al leer
+    expect([...new Uint8Array(await blob.arrayBuffer()).slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf])
+    expect(await blob.text()).toBe(
+      '"Fecha","Descripción","Categoría","Tipo","Valor"\n' +
+        '"2026-12-01","Alquiler ""piso""","Vivienda","GASTO","600"',
+    )
   })
 })

@@ -13,8 +13,9 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'lcov'],
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/vite-env.d.ts'],
+      // Mismo criterio que sonar.coverage.exclusions: se mide la lógica (utils), no la interfaz
+      include: ['src/utils/**/*.ts'],
+      exclude: ['src/**/*.test.ts'],
     },
   },
 })
