@@ -9,9 +9,9 @@ import Selector from '../components/Selector'
 import { useAuth } from '../context/AuthContext'
 import type { CategoriaFinanciera, PresupuestoRespuesta, TipoTransaccion } from '../types'
 import { CATEGORIAS } from '../utils/categorias'
-import { formatearMoneda, formatearMonedaCorta, hoyIso, simboloMoneda } from '../utils/formato'
+import { formatearMoneda, hoyIso, simboloMoneda } from '../utils/formato'
 import { leerMoneda } from '../utils/preferencias'
-import { porcentajeUsado } from '../utils/resumen'
+import { notaPresupuesto, porcentajeUsado } from '../utils/resumen'
 import { alTeclearImporte, leerImporte } from '../utils/importe'
 import './Dashboard.css'
 import './Movimientos.css'
@@ -215,10 +215,7 @@ export default function NuevoMovimiento() {
               <div className="barra">
                 <div className="barra-relleno" style={{ width: `${usado}%` }} />
               </div>
-              <p className="nuevo-aside-nota">
-                {formatearMonedaCorta(presupuesto.gastoAcumulado)} de{' '}
-                {formatearMonedaCorta(presupuesto.limite)} utilizados
-              </p>
+              <p className="nuevo-aside-nota">{notaPresupuesto(presupuesto)}</p>
             </>
           ) : (
             <p className="nuevo-aside-nota">Aún no has configurado el presupuesto de este mes.</p>

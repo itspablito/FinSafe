@@ -60,7 +60,7 @@ export default function Dashboard() {
         </p>
       )}
 
-      <TarjetasResumen datos={datos} presupuesto={presupuesto} etiquetaPeriodo={etiquetaPeriodo} />
+      <TarjetasResumen datos={datos} presupuesto={presupuesto} etiquetaPeriodo={etiquetaPeriodo} periodo={periodo} />
 
       <section className="paneles">
         <PanelDona datos={datos} mes={periodo.mes} />

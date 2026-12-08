@@ -12,11 +12,10 @@ import {
   cabeceraDia,
   fechaCorta,
   formatearMoneda,
-  formatearMonedaCorta,
   formatearMovimiento,
   nombreMes,
 } from '../utils/formato'
-import { porcentajeUsado, resumirMes, type Periodo } from '../utils/resumen'
+import { notaPresupuesto, porcentajeUsado, resumirMes, rutaConfigurarPresupuesto, type Periodo } from '../utils/resumen'
 import './Dashboard.css'
 import './Movimientos.css'
 
@@ -127,14 +126,11 @@ export default function Transacciones() {
             <div className="barra">
               <div className="barra-relleno" style={{ width: `${usado}%` }} />
             </div>
-            <p className="mov-presupuesto-nota">
-              {formatearMonedaCorta(presupuesto.gastoAcumulado)} de{' '}
-              {formatearMonedaCorta(presupuesto.limite)} utilizados
-            </p>
+            <p className="mov-presupuesto-nota">{notaPresupuesto(presupuesto)}</p>
           </>
         ) : (
           <p className="mov-presupuesto-nota">
-            Sin presupuesto en {etiquetaPeriodo}. <Link to="/perfil">Configurar</Link>
+            Sin presupuesto en {etiquetaPeriodo}. <Link to={rutaConfigurarPresupuesto(periodo)}>Configurar</Link>
           </p>
         )}
       </article>
@@ -143,6 +139,7 @@ export default function Transacciones() {
         datos={datos}
         presupuesto={presupuesto}
         etiquetaPeriodo={etiquetaPeriodo}
+        periodo={periodo}
         balanceSoloEscritorio
       />
 

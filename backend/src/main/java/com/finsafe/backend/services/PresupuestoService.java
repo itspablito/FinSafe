@@ -5,12 +5,14 @@ import com.finsafe.backend.dtos.PresupuestoRespuestaDTO;
 import com.finsafe.backend.models.Presupuesto;
 import com.finsafe.backend.models.Transaccion;
 import com.finsafe.backend.models.Usuario;
+import com.finsafe.backend.repositories.GastoCompartidoRepository;
 import com.finsafe.backend.repositories.PresupuestoRepository;
 import com.finsafe.backend.repositories.TransaccionRepository;
 import com.finsafe.backend.repositories.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,13 +22,16 @@ public class PresupuestoService {
     private final PresupuestoRepository presupuestoRepository;
     private final TransaccionRepository transaccionRepository;
     private final UsuarioRepository usuarioRepository;
+    private final GastoCompartidoRepository gastoCompartidoRepository;
 
     public PresupuestoService(PresupuestoRepository presupuestoRepository, 
                               TransaccionRepository transaccionRepository, 
-                              UsuarioRepository usuarioRepository) {
+                              UsuarioRepository usuarioRepository,
+                              GastoCompartidoRepository gastoCompartidoRepository) {
         this.presupuestoRepository = presupuestoRepository;
         this.transaccionRepository = transaccionRepository;
         this.usuarioRepository = usuarioRepository;
+        this.gastoCompartidoRepository = gastoCompartidoRepository;
     }
 
     // Método para configurar o actualizar el presupuesto
@@ -64,11 +69,19 @@ public class PresupuestoService {
         List<Transaccion> transacciones = transaccionRepository.findByUsuarioId(usuarioId);
 
         // Filtrar y sumar solo los "GASTOS" que coincidan con el mes y año solicitados
-        BigDecimal gastoAcumulado = transacciones.stream()
+        BigDecimal gastoPersonal = transacciones.stream()
                 .filter(t -> t.getTipo().equalsIgnoreCase("GASTO"))
                 .filter(t -> t.getFecha().getMonthValue() == mes && t.getFecha().getYear() == anio)
                 .map(Transaccion::getValor)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // Lo que le toca pagar al usuario de los gastos de sus grupos en ese mes también consume presupuesto
+        YearMonth periodo = YearMonth.of(anio, mes);
+        BigDecimal gastoGrupos = gastoCompartidoRepository.sumarParteDelUsuario(
+                usuarioId, periodo.atDay(1), periodo.atEndOfMonth());
+        if (gastoGrupos == null) gastoGrupos = BigDecimal.ZERO;
+
+        BigDecimal gastoAcumulado = gastoPersonal.add(gastoGrupos);
 
         // Calcular el saldo disponible
         BigDecimal saldoDisponible = presupuesto.getLimite().subtract(gastoAcumulado);
@@ -79,6 +92,8 @@ public class PresupuestoService {
         respuesta.setAnio(anio);
         respuesta.setLimite(presupuesto.getLimite());
         respuesta.setGastoAcumulado(gastoAcumulado);
+        respuesta.setGastoPersonal(gastoPersonal);
+        respuesta.setGastoGrupos(gastoGrupos);
         respuesta.setSaldoDisponible(saldoDisponible);
 
         return respuesta;

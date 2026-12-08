@@ -34,6 +34,11 @@
   color: var(--texto-suave);
 }
 
+.campo input:disabled {
+  background: var(--fondo-suave);
+  color: var(--texto-suave);
+}
+
 .campo input:focus {
   border-color: var(--azul);
   box-shadow: 0 0 0 3px var(--azul-claro);

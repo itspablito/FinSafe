@@ -192,6 +192,10 @@
     gap: 31px 24px;
   }
 
+  .perfil-campo-ancho {
+    grid-column: 1 / -1;
+  }
+
   .perfil-acciones {
     display: flex;
     justify-content: flex-end;

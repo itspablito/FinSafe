@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom'
 import type { PresupuestoRespuesta } from '../types'
-import { formatearMoneda, formatearMonedaCorta } from '../utils/formato'
-import { porcentajeUsado, type ResumenMes } from '../utils/resumen'
+import { formatearMoneda } from '../utils/formato'
+import {
+  notaPresupuesto,
+  porcentajeUsado,
+  rutaConfigurarPresupuesto,
+  type Periodo,
+  type ResumenMes,
+} from '../utils/resumen'
 
 interface Props {
   datos: ResumenMes
   presupuesto: PresupuestoRespuesta | null
   etiquetaPeriodo: string
+  periodo: Periodo
   /** En "Mis movimientos" (móvil) el balance se sustituye por la tarjeta del presupuesto */
   balanceSoloEscritorio?: boolean
 }
@@ -15,6 +22,7 @@ export default function TarjetasResumen({
   datos,
   presupuesto,
   etiquetaPeriodo,
+  periodo,
   balanceSoloEscritorio,
 }: Props) {
   return (
@@ -57,16 +65,13 @@ export default function TarjetasResumen({
             <div className="barra">
               <div className="barra-relleno" style={{ width: `${porcentajeUsado(presupuesto)}%` }} />
             </div>
-            <p className="tarjeta-nota">
-              {formatearMonedaCorta(presupuesto.gastoAcumulado)} de{' '}
-              {formatearMonedaCorta(presupuesto.limite)} utilizados
-            </p>
+            <p className="tarjeta-nota">{notaPresupuesto(presupuesto)}</p>
           </>
         ) : (
           <>
             <p className="tarjeta-valor">—</p>
             <p className="tarjeta-nota">
-              Sin presupuesto en {etiquetaPeriodo}. <Link to="/perfil">Configurar</Link>
+              Sin presupuesto en {etiquetaPeriodo}. <Link to={rutaConfigurarPresupuesto(periodo)}>Configurar</Link>
             </p>
           </>
         )}
