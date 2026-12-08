@@ -5,13 +5,14 @@ import { presupuestoService } from '../api/presupuestoService'
 import { transaccionService } from '../api/transaccionService'
 import CampoFormulario from '../components/CampoFormulario'
 import Icono from '../components/Icono'
+import Selector from '../components/Selector'
 import { useAuth } from '../context/AuthContext'
 import type { CategoriaFinanciera, PresupuestoRespuesta, TipoTransaccion } from '../types'
 import { CATEGORIAS } from '../utils/categorias'
 import { formatearMoneda, formatearMonedaCorta, hoyIso, simboloMoneda } from '../utils/formato'
 import { leerMoneda } from '../utils/preferencias'
 import { porcentajeUsado } from '../utils/resumen'
-import { leerMonto } from '../utils/validacion'
+import { alTeclearImporte, leerImporte } from '../utils/importe'
 import './Dashboard.css'
 import './Movimientos.css'
 
@@ -67,14 +68,9 @@ export default function NuevoMovimiento() {
     if (categoria && !CATEGORIAS_POR_TIPO[t].includes(categoria)) setCategoria('')
   }
 
-  const formatearImporte = () => {
-    const valor = leerMonto(importe)
-    if (valor !== null && valor > 0) setImporte(formatearMoneda(valor).replace(/[^\d.,]/g, ''))
-  }
-
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
-    const valor = leerMonto(importe)
+    const valor = leerImporte(importe, moneda)
     const nuevos: Errores = {
       importe: valor === null || valor <= 0 ? 'Escribe un importe mayor que cero.' : undefined,
       categoria: categoria ? undefined : 'Elige una categoría.',
@@ -146,8 +142,7 @@ export default function NuevoMovimiento() {
                 autoComplete="off"
                 placeholder={formatearMoneda(0).replace(/[^\d.,]/g, '')}
                 value={importe}
-                onChange={(e) => setImporte(e.target.value)}
-                onBlur={formatearImporte}
+                onChange={alTeclearImporte(importe, setImporte, moneda)}
                 aria-invalid={errores.importe ? true : undefined}
               />
               <span className="importe-moneda">
@@ -160,25 +155,15 @@ export default function NuevoMovimiento() {
           <div className="nuevo-fila">
             <div className={errores.categoria ? 'campo campo--error' : 'campo'}>
               <label htmlFor={idCategoria}>Categoría</label>
-              <div className="campo-caja campo-control">
-                <select
+              <div className="campo-caja">
+                <Selector
                   id={idCategoria}
-                  value={categoria}
-                  onChange={(e) => setCategoria(e.target.value as CategoriaFinanciera)}
-                  aria-invalid={errores.categoria ? true : undefined}
-                >
-                  <option value="" disabled>
-                    Elige una categoría
-                  </option>
-                  {CATEGORIAS_POR_TIPO[tipo].map((c) => (
-                    <option key={c} value={c}>
-                      {CATEGORIAS[c].etiqueta}
-                    </option>
-                  ))}
-                </select>
-                <span className="campo-control-icono">
-                  <Icono nombre="down" tamano={20} />
-                </span>
+                  valor={categoria}
+                  placeholder="Elige una categoría"
+                  opciones={CATEGORIAS_POR_TIPO[tipo].map((c) => ({ valor: c, etiqueta: CATEGORIAS[c].etiqueta }))}
+                  onCambiar={setCategoria}
+                  invalido={!!errores.categoria}
+                />
               </div>
               {errores.categoria && <p className="campo-nota">{errores.categoria}</p>}
             </div>

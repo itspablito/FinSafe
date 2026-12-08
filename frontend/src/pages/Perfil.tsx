@@ -5,10 +5,12 @@ import { presupuestoService } from '../api/presupuestoService'
 import { usuarioService } from '../api/usuarioService'
 import CampoFormulario from '../components/CampoFormulario'
 import Icono from '../components/Icono'
+import Selector from '../components/Selector'
 import { useAuth } from '../context/AuthContext'
-import { formatearMoneda } from '../utils/formato'
+import { simboloMoneda } from '../utils/formato'
+import { alTeclearImporte, importeATexto, leerImporte } from '../utils/importe'
 import { guardarMoneda, leerMoneda, MONEDAS, type CodigoMoneda } from '../utils/preferencias'
-import { leerMonto, validarCorreo } from '../utils/validacion'
+import { validarCorreo } from '../utils/validacion'
 import './Perfil.css'
 
 interface Errores {
@@ -42,7 +44,7 @@ export default function Perfil() {
       .then((p) => {
         if (cancelado) return
         setLimiteActual(p.limite)
-        setPresupuesto((actual) => actual || formatearMoneda(p.limite))
+        setPresupuesto((actual) => actual || importeATexto(p.limite))
       })
       .catch((e: unknown) => {
         if (!cancelado && !(e instanceof ApiError && e.status === 404)) {
@@ -54,19 +56,16 @@ export default function Perfil() {
     }
   }, [usuario, mes, anio])
 
-  const formatearPresupuesto = (m: CodigoMoneda = moneda) => {
-    const valor = leerMonto(presupuesto)
-    if (valor !== null) setPresupuesto(formatearMoneda(valor, m))
-  }
-
+  // Al cambiar de moneda, el presupuesto se reescribe con sus separadores ("1.500" → "1,500")
   const cambiarMoneda = (m: CodigoMoneda) => {
+    const valor = leerImporte(presupuesto, moneda)
     setMoneda(m)
-    formatearPresupuesto(m)
+    if (valor !== null) setPresupuesto(importeATexto(valor, m))
   }
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
-    const limite = presupuesto.trim() ? leerMonto(presupuesto) : null
+    const limite = presupuesto.trim() ? leerImporte(presupuesto, moneda) : null
     const nuevos: Errores = {
       nombre: nombre.trim().length >= 2 ? undefined : 'Escribe tu nombre completo.',
       correo: validarCorreo(correo),
@@ -147,31 +146,25 @@ export default function Perfil() {
 
             <div className="campo">
               <label htmlFor={idMoneda}>Moneda principal</label>
-              <div className="campo-caja campo-selector">
-                <select
+              <div className="campo-caja">
+                <Selector
                   id={idMoneda}
-                  value={moneda}
-                  onChange={(e) => cambiarMoneda(e.target.value as CodigoMoneda)}
-                >
-                  {Object.entries(MONEDAS).map(([codigo, m]) => (
-                    <option key={codigo} value={codigo}>
-                      {m.etiqueta}
-                    </option>
-                  ))}
-                </select>
-                <span className="campo-selector-icono">
-                  <Icono nombre="chev" />
-                </span>
+                  valor={moneda}
+                  opciones={(Object.keys(MONEDAS) as CodigoMoneda[]).map((codigo) => ({
+                    valor: codigo,
+                    etiqueta: MONEDAS[codigo].etiqueta,
+                  }))}
+                  onCambiar={cambiarMoneda}
+                />
               </div>
             </div>
 
             <CampoFormulario
-              etiqueta="Presupuesto mensual"
+              etiqueta={`Presupuesto mensual (${simboloMoneda(moneda)})`}
               inputMode="decimal"
-              placeholder={formatearMoneda(1500, moneda)}
+              placeholder={importeATexto(1500, moneda)}
               value={presupuesto}
-              onChange={(e) => setPresupuesto(e.target.value)}
-              onBlur={() => formatearPresupuesto()}
+              onChange={alTeclearImporte(presupuesto, setPresupuesto, moneda)}
               error={errores.presupuesto}
             />
           </div>

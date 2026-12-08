@@ -3,11 +3,12 @@ import { grupoService } from '../../api/grupoService'
 import CampoFormulario from '../../components/CampoFormulario'
 import Dialogo from '../../components/Dialogo'
 import Icono from '../../components/Icono'
+import Selector from '../../components/Selector'
 import { useAuth } from '../../context/AuthContext'
 import type { Grupo, TipoDistribucion } from '../../types'
-import { formatearMoneda, hoyIso } from '../../utils/formato'
+import { formatearMoneda, hoyIso, simboloMoneda } from '../../utils/formato'
+import { alTeclearImporte, importeATexto, leerImporte } from '../../utils/importe'
 import { nombreCorto } from '../../utils/grupos'
-import { leerMonto } from '../../utils/validacion'
 
 interface Props {
   grupo: Grupo
@@ -42,15 +43,15 @@ export default function DialogoGasto({ grupo, onCerrar, onGuardado }: Props) {
   const [enviando, setEnviando] = useState(false)
 
   const integrantes = [...grupo.integrantes].sort((a, b) => (a.id === yo ? -1 : b.id === yo ? 1 : 0))
-  const total = leerMonto(importe)
+  const total = leerImporte(importe)
   const asignado = redondear(
-    integrantes.reduce((s, u) => s + (leerMonto(montos[u.id] ?? '') ?? 0), 0),
+    integrantes.reduce((s, u) => s + (leerImporte(montos[u.id] ?? '') ?? 0), 0),
   )
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
     const detalles = integrantes
-      .map((u) => ({ usuarioId: u.id, monto: leerMonto(montos[u.id] ?? '') ?? 0 }))
+      .map((u) => ({ usuarioId: u.id, monto: leerImporte(montos[u.id] ?? '') ?? 0 }))
       .filter((d) => d.monto > 0)
     const nuevos: Errores = {
       descripcion: descripcion.trim() ? undefined : 'Describe el gasto.',
@@ -103,12 +104,12 @@ export default function DialogoGasto({ grupo, onCerrar, onGuardado }: Props) {
 
         <div className="dialogo-fila">
           <CampoFormulario
-            etiqueta="Importe"
+            etiqueta={`Importe (${simboloMoneda()})`}
             inputMode="decimal"
-            placeholder={formatearMoneda(120)}
+            autoComplete="off"
+            placeholder={importeATexto(120)}
             value={importe}
-            onChange={(e) => setImporte(e.target.value)}
-            onBlur={() => total && total > 0 && setImporte(formatearMoneda(total))}
+            onChange={alTeclearImporte(importe, setImporte)}
             error={errores.importe}
           />
           <div className={errores.fecha ? 'campo campo--error' : 'campo'}>
@@ -125,17 +126,13 @@ export default function DialogoGasto({ grupo, onCerrar, onGuardado }: Props) {
 
         <div className="campo">
           <label htmlFor={idPagador}>Pagó</label>
-          <div className="campo-caja campo-control">
-            <select id={idPagador} value={pagadorId} onChange={(e) => setPagadorId(Number(e.target.value))}>
-              {integrantes.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {nombreCorto(u, yo)}
-                </option>
-              ))}
-            </select>
-            <span className="campo-control-icono">
-              <Icono nombre="down" tamano={20} />
-            </span>
+          <div className="campo-caja">
+            <Selector
+              id={idPagador}
+              valor={pagadorId}
+              opciones={integrantes.map((u) => ({ valor: u.id, etiqueta: nombreCorto(u, yo) }))}
+              onCambiar={setPagadorId}
+            />
           </div>
         </div>
 
@@ -174,8 +171,9 @@ export default function DialogoGasto({ grupo, onCerrar, onGuardado }: Props) {
                     id={`monto-${u.id}`}
                     inputMode="decimal"
                     placeholder="0"
+                    autoComplete="off"
                     value={montos[u.id] ?? ''}
-                    onChange={(e) => setMontos((m) => ({ ...m, [u.id]: e.target.value }))}
+                    onChange={alTeclearImporte(montos[u.id] ?? '', (t) => setMontos((m) => ({ ...m, [u.id]: t })))}
                   />
                 </li>
               ))}

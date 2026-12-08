@@ -387,12 +387,11 @@
   gap: 19px;
 }
 
-/* Selector / fecha con icono a la derecha, mismo aspecto que .campo-caja input */
+/* Fecha con icono a la derecha, mismo aspecto que .campo-caja input */
 .campo-control {
   position: relative;
 }
 
-.campo .campo-control select,
 .campo .campo-control input {
   width: 100%;
   height: 54px;
@@ -407,11 +406,6 @@
   outline: none;
 }
 
-.campo-control select {
-  cursor: pointer;
-}
-
-.campo .campo-control select:focus,
 .campo .campo-control input:focus {
   border-color: var(--azul);
   box-shadow: 0 0 0 3px var(--azul-claro);
@@ -437,7 +431,6 @@
   transform: translateY(-50%);
 }
 
-.campo--error .campo-control select,
 .campo--error .campo-control input {
   border-color: #fda29b;
 }
