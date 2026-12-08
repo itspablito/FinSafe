@@ -21,6 +21,14 @@ npm run dev
 El frontend reenvía las llamadas `/api/*` al backend mediante el proxy de Vite
 (`frontend/vite.config.ts`), por lo que el backend debe estar corriendo.
 
+### Pruebas de integración frontend–backend
+Con el backend y el frontend (`npm run dev`) en marcha:
+```bash
+cd frontend
+npm run test:integracion
+```
+Detalle y resultados en `docs/calidad/FIN-31-pruebas-integracion.md`.
+
 ### Estructura del frontend (`frontend/src`)
 - `api/`: cliente HTTP y servicios por módulo
 - `components/`: componentes reutilizables
