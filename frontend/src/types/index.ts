@@ -78,3 +78,62 @@ export interface TransaccionDTO {
 export interface Transaccion extends TransaccionDTO {
   id: number
 }
+// ---------- Presupuestos compartidos (grupos) ----------
+export type TipoDistribucion = 'PARTES_IGUALES' | 'MONTOS_EXACTOS'
+
+export interface Grupo {
+  id: number
+  nombre: string
+  codigoInvitacion: string
+  creador: Usuario
+  integrantes: Usuario[]
+}
+
+export interface DetalleGasto {
+  id: number
+  usuario: Usuario
+  montoAsignado: number
+}
+
+export interface GastoCompartido {
+  id: number
+  descripcion: string
+  montoTotal: number
+  fecha: string // yyyy-MM-dd
+  tipoDistribucion: TipoDistribucion
+  pagador: Usuario
+  distribucion: DetalleGasto[]
+}
+
+export interface CrearGastoCompartido {
+  descripcion: string
+  montoTotal: number
+  fecha: string
+  pagadorId: number
+  tipoDistribucion: TipoDistribucion
+  detalles?: { usuarioId: number; monto: number }[]
+}
+
+export interface SaldoParticipante {
+  usuarioId: number
+  nombre: string
+  totalPagado: number
+  totalConsumido: number
+  balanceNeto: number // positivo: le deben · negativo: debe
+}
+
+export interface DeudaSimplificada {
+  deudorId: number
+  nombreDeudor: string
+  acreedorId: number
+  nombreAcreedor: string
+  monto: number
+}
+
+export interface BalanceGrupo {
+  grupoId: number
+  nombreGrupo: string
+  gastoTotalGrupo: number
+  saldosIndividuales: SaldoParticipante[]
+  liquidacionSugerida: DeudaSimplificada[]
+}

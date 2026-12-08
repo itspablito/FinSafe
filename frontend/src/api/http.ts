@@ -44,13 +44,16 @@ export async function http<T>(url: string, options: RequestInit = {}): Promise<T
   })
 
   if (!res.ok) {
-    // 403 con token = token inválido o vencido (24 h): se cierra la sesión
-    if (res.status === 403 && token) {
+    const cuerpo = await res.text()
+    // 403 sin cuerpo = Spring Security rechazó el token (inválido o vencido a las 24 h):
+    // se cierra la sesión. Un 403 con mensaje es una regla de negocio
+    // (p. ej. "No perteneces a este grupo") y se muestra en pantalla.
+    if (res.status === 403 && token && !cuerpo.trim()) {
       localStorage.removeItem(CLAVE_TOKEN)
       localStorage.removeItem(CLAVE_USUARIO)
       window.location.assign('/login')
     }
-    throw new ApiError(mensajeDeError(await res.text(), res.status), res.status)
+    throw new ApiError(mensajeDeError(cuerpo, res.status), res.status)
   }
   return res.json() as Promise<T>
 }
