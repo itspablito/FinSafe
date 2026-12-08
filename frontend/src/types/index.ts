@@ -66,7 +66,7 @@ export interface TransaccionDTO {
   categoria: CategoriaFinanciera
 }
 
-// Provisional: se ajusta cuando vea Transaccion.java
+// Coincide con Transaccion.java (el usuario no se serializa: @JsonIgnore)
 export interface Transaccion extends TransaccionDTO {
   id: number
 }
