@@ -1,30 +1,33 @@
 import type { TipoTransaccion } from '../types'
+import { leerMoneda, MONEDAS, type CodigoMoneda } from './preferencias'
 
-// Para pesos colombianos: LOCALE = 'es-CO', MONEDA = 'COP' y DECIMALES = 0
-const LOCALE = 'de-DE'
-const MONEDA = 'EUR'
-const DECIMALES = 2
+// Formateadores por moneda (la moneda principal se elige en el perfil)
+const cache = new Map<string, Intl.NumberFormat>()
 
-const formatoMoneda = new Intl.NumberFormat(LOCALE, {
-  style: 'currency',
-  currency: MONEDA,
-  minimumFractionDigits: DECIMALES,
-  maximumFractionDigits: DECIMALES,
-})
+function formateador(corto: boolean, moneda: CodigoMoneda = leerMoneda()) {
+  const clave = `${moneda}-${corto}`
+  let f = cache.get(clave)
+  if (!f) {
+    const { locale, decimales } = MONEDAS[moneda]
+    f = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: moneda,
+      minimumFractionDigits: corto ? 0 : decimales,
+      maximumFractionDigits: corto ? 0 : decimales,
+    })
+    cache.set(clave, f)
+  }
+  return f
+}
 
-export const formatearMoneda = (valor: number) => formatoMoneda.format(valor)
+export const formatearMoneda = (valor: number, moneda?: CodigoMoneda) =>
+  formateador(false, moneda).format(valor)
 
 // Sin decimales: dona, leyenda y nota del presupuesto ("1.140 €")
-const formatoCorto = new Intl.NumberFormat(LOCALE, {
-  style: 'currency',
-  currency: MONEDA,
-  maximumFractionDigits: 0,
-})
-
-export const formatearMonedaCorta = (valor: number) => formatoCorto.format(valor)
+export const formatearMonedaCorta = (valor: number) => formateador(true).format(valor)
 
 export const formatearMovimiento = (valor: number, tipo: TipoTransaccion) =>
-  `${tipo === 'INGRESO' ? '+' : '−'}${formatoMoneda.format(Math.abs(valor))}`
+  `${tipo === 'INGRESO' ? '+' : '−'}${formatearMoneda(Math.abs(valor))}`
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
