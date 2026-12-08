@@ -29,7 +29,12 @@ export function separadores(moneda: CodigoMoneda = leerMoneda()): Separadores {
   return s
 }
 
-const agrupar = (entero: string, miles: string) => entero.replace(/\B(?=(\d{3})+(?!\d))/g, miles)
+/** "1250000" → "1.250.000" (en bloques de 3 desde la derecha, sin expresiones regulares costosas) */
+function agrupar(entero: string, miles: string) {
+  const bloques: string[] = []
+  for (let fin = entero.length; fin > 0; fin -= 3) bloques.unshift(entero.slice(Math.max(0, fin - 3), fin))
+  return bloques.join(miles)
+}
 
 /** Número → texto del campo ("1.500", "1.500,50"), sin símbolo de moneda */
 export function importeATexto(valor: number, moneda: CodigoMoneda = leerMoneda()) {
