@@ -17,7 +17,7 @@ export default function MainLayout() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  const actual = ITEMS.find((i) => i.to === pathname)
+  const actual = ITEMS.find((i) => (i.to === '/' ? pathname === '/' : pathname.startsWith(i.to)))
   const titulo = actual?.cabecera ?? actual?.web ?? 'FinSafe'
 
   const salir = () => {
