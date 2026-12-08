@@ -1,0 +1,124 @@
+# Integración continua + análisis de calidad con SonarCloud (FIN-33)
+# 1. backend:  compila y ejecuta las pruebas con PostgreSQL; JaCoCo mide la cobertura
+# 2. frontend: lint, pruebas con cobertura (Vitest) y build
+# 3. sonarcloud: analiza todo el repositorio con los resultados de los dos jobs anteriores
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Maven + JaCoCo)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    # Base de datos solo para las pruebas (BackendApplicationTests levanta el contexto completo)
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: finsafe_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/finsafe_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_SHOW_SQL: 'false'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compilar, probar y generar cobertura
+        run: bash ./mvnw -B verify
+
+      - name: Guardar clases compiladas y cobertura
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-build
+          path: |
+            backend/target/classes
+            backend/target/test-classes
+            backend/target/site/jacoco/jacoco.xml
+          retention-days: 3
+
+  frontend:
+    name: Frontend (lint + Vitest + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - name: Pruebas con cobertura
+        run: npm test
+      - run: npm run build
+
+      - name: Guardar cobertura
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/lcov.info
+          retention-days: 3
+
+  sonarcloud:
+    name: SonarCloud
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Historial completo: Sonar lo usa para saber qué código es nuevo y a quién atribuirlo
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: backend-build
+          path: backend/target
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-coverage
+          path: frontend/coverage
+
+      - name: Análisis de SonarCloud
+        # Sin el secreto (p. ej. PRs desde forks) el análisis se omite en lugar de fallar
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@v8
