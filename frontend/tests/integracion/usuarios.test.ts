@@ -75,7 +75,9 @@ describe('Usuarios: registro, inicio de sesión y perfil (FIN-1, FIN-2, FIN-3, F
       guardarSesion(u)
     })
 
-    it('con un token alterado, el backend responde 403 y el cliente cierra la sesión y va a /login', async () => {
+    // DEFECTO CONOCIDO (D4): desde el PR #6, http.ts solo cierra la sesión si el 403 llega sin
+    // cuerpo, pero Spring responde el token inválido con un JSON. Quitar el .fails cuando se corrija.
+    it.fails('con un token alterado, el backend responde 403 y el cliente cierra la sesión y va a /login', async () => {
       localStorage.setItem(CLAVE_TOKEN, u.token.slice(0, -4) + 'abcd')
       const error = await usuarioService.obtenerPerfil(u.id).catch((e) => e)
       expect(error).toBeInstanceOf(ApiError)

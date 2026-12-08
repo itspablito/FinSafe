@@ -12,3 +12,6 @@ npm-debug.log*
 # Editores
 .idea
 .DS_Store
+
+# Cobertura de las pruebas (npm test)
+coverage
