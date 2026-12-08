@@ -24,7 +24,9 @@ export default function Dialogo({ titulo, descripcion, onCerrar, children }: Pro
   }, [onCerrar])
 
   return (
-    <div className="dialogo-fondo" onMouseDown={(e) => e.target === e.currentTarget && onCerrar()}>
+    <div className="dialogo-fondo">
+      {/* Pulsar fuera del diálogo lo cierra (con teclado se cierra con Escape) */}
+      <button type="button" className="dialogo-velo" tabIndex={-1} aria-label="Cerrar" onClick={onCerrar} />
       <section className="dialogo" role="dialog" aria-modal="true" aria-labelledby={id}>
         <header className="dialogo-cabecera">
           <h2 id={id}>{titulo}</h2>
