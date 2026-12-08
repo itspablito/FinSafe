@@ -3,11 +3,11 @@ import Icono, { type NombreIcono } from '../components/Icono'
 import { useAuth } from '../context/AuthContext'
 import './MainLayout.css'
 
-const ITEMS: { to: string; icono: NombreIcono; web: string; movil: string }[] = [
+const ITEMS: { to: string; icono: NombreIcono; web: string; movil: string; cabecera?: string }[] = [
   { to: '/', icono: 'home', web: 'Panel principal', movil: 'Inicio' },
   { to: '/transacciones', icono: 'list', web: 'Finanzas personales', movil: 'Movimientos' },
   { to: '/presupuestos', icono: 'users', web: 'Presupuestos compartidos', movil: 'Grupos' },
-  { to: '/perfil', icono: 'user', web: 'Perfil', movil: 'Perfil' },
+  { to: '/perfil', icono: 'user', web: 'Perfil', movil: 'Perfil', cabecera: 'Mi cuenta' },
 ]
 
 const claseNav = ({ isActive }: { isActive: boolean }) => (isActive ? 'nav-item activo' : 'nav-item')
@@ -17,7 +17,8 @@ export default function MainLayout() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  const titulo = ITEMS.find((i) => i.to === pathname)?.web ?? 'FinSafe'
+  const actual = ITEMS.find((i) => i.to === pathname)
+  const titulo = actual?.cabecera ?? actual?.web ?? 'FinSafe'
 
   const salir = () => {
     cerrarSesion()

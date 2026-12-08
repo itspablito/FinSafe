@@ -1,0 +1,239 @@
+/* ---------- Móvil (por defecto) ---------- */
+.perfil {
+  max-width: 1104px;
+  padding-top: 5px;
+}
+
+.perfil-antetitulo {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--azul);
+}
+
+.perfil-cabecera h1 {
+  margin-top: 26px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.perfil-subtitulo {
+  margin-top: 11px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+/* Aviso de privacidad: franja compacta en móvil */
+.perfil-seguridad {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 64px;
+  margin-top: 33px;
+  padding: 12px 16px;
+  background: var(--azul-claro);
+  border-radius: 14px;
+  color: var(--azul);
+}
+
+.perfil-seguridad svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.perfil-seguridad-titulo {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.perfil-seguridad-nota {
+  display: none;
+}
+
+/* Formulario: sin tarjeta en móvil */
+.perfil-tarjeta {
+  margin-top: 25px;
+}
+
+.perfil-tarjeta-cabecera {
+  display: none;
+}
+
+.perfil-alerta {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b42318;
+}
+
+.perfil-campos {
+  display: grid;
+  gap: 16px;
+}
+
+/* Selector de moneda con la flecha del diseño */
+.campo-selector select {
+  width: 100%;
+  height: 54px;
+  padding: 0 48px 0 15px;
+  appearance: none;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  cursor: pointer;
+  outline: none;
+}
+
+.campo-selector select:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-claro);
+}
+
+.campo-selector-icono {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  display: flex;
+  color: var(--texto-suave);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.perfil-acciones {
+  margin-top: 37px;
+}
+
+.perfil-boton {
+  width: 100%;
+  height: 52px;
+  background: var(--azul);
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  transition: background 0.15s;
+}
+
+.perfil-boton:hover:not(:disabled) {
+  background: #1256cc;
+}
+
+.perfil-boton:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .perfil {
+    padding-top: 2px;
+  }
+
+  .perfil-cabecera h1 {
+    margin-top: 12px;
+    font-size: 30px;
+  }
+
+  .perfil-subtitulo {
+    margin-top: 7px;
+  }
+
+  .perfil-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 704fr) minmax(280px, 376fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 44px;
+  }
+
+  /* Tarjeta lateral de privacidad */
+  .perfil-seguridad {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 0;
+    padding: 24px 24px 28px;
+    border-radius: 18px;
+  }
+
+  .perfil-seguridad svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .perfil-seguridad-titulo {
+    max-width: 300px;
+    margin-top: 24px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--texto);
+  }
+
+  .perfil-seguridad-nota {
+    display: block;
+    margin-top: 27px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--texto-suave);
+  }
+
+  .perfil-tarjeta {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+    padding: 24px 27px 27px;
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+  }
+
+  .perfil-tarjeta-cabecera {
+    display: block;
+    margin-bottom: 26px;
+  }
+
+  .perfil-tarjeta-cabecera h2 {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .perfil-tarjeta-cabecera p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--texto-suave);
+  }
+
+  .perfil-campos {
+    grid-template-columns: 1fr 1fr;
+    gap: 31px 24px;
+  }
+
+  .perfil-acciones {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 31px;
+    padding-top: 23px;
+    border-top: 1px solid var(--borde);
+  }
+
+  .perfil-boton {
+    width: 228px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+}

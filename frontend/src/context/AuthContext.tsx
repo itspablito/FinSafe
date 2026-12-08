@@ -6,6 +6,8 @@ interface AuthCtx {
   usuario: Usuario | null
   /** El login no devuelve el correo: se toma del formulario */
   iniciarSesion: (respuesta: LoginRespuesta, correoElectronico: string) => void
+  /** Tras editar el perfil: actualiza nombre y correo guardados */
+  actualizarUsuario: (datos: Pick<Usuario, 'nombre' | 'correoElectronico'>) => void
   cerrarSesion: () => void
 }
 
@@ -31,6 +33,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUsuario(datos)
   }
 
+  const actualizarUsuario = (datos: Pick<Usuario, 'nombre' | 'correoElectronico'>) => {
+    setUsuario((actual) => {
+      if (!actual) return actual
+      const nuevo = { ...actual, nombre: datos.nombre, correoElectronico: datos.correoElectronico }
+      localStorage.setItem(CLAVE_USUARIO, JSON.stringify(nuevo))
+      return nuevo
+    })
+  }
+
   const cerrarSesion = () => {
     localStorage.removeItem(CLAVE_TOKEN)
     localStorage.removeItem(CLAVE_USUARIO)
@@ -38,7 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ usuario, iniciarSesion, cerrarSesion }}>
+    <AuthContext.Provider value={{ usuario, iniciarSesion, actualizarUsuario, cerrarSesion }}>
       {children}
     </AuthContext.Provider>
   )

@@ -63,6 +63,7 @@ const RUTAS: Record<string, { caja: number; trazo: ReactNode }> = {
     ),
   },
   left: { caja: 22, trazo: <path d="M17.4167 11H4.58333M10.0833 16.5L4.58333 11L10.0833 5.5" /> },
+  chev: { caja: 20, trazo: <path d="M7.5 4.16667L13.3333 10L7.5 15.8333" /> },
   check: { caja: 16, trazo: <path d="M3.33333 8L6.66667 11.3333L13.3333 4.66667" /> },
   // --- Sin equivalente en Figma ---
   // Estado "contraseña visible": el ojo del diseño tachado
@@ -109,7 +110,7 @@ const RUTAS: Record<string, { caja: number; trazo: ReactNode }> = {
 export type NombreIcono =
   | 'home' | 'list' | 'users' | 'user' | 'bell' | 'down' | 'download' | 'lock'
   | 'cart' | 'coffee' | 'salary' | 'car' | 'heart' | 'book' | 'wallet'
-  | 'eye' | 'eye-off' | 'left' | 'check'
+  | 'eye' | 'eye-off' | 'left' | 'check' | 'chev'
 
 interface Props {
   nombre: NombreIcono
