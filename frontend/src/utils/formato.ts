@@ -54,3 +54,25 @@ export function esHoy(fecha: string) {
   const h = new Date()
   return fecha === `${h.getFullYear()}-${dos(h.getMonth() + 1)}-${dos(h.getDate())}`
 }
+/** Símbolo de la moneda principal ("€", "$") para el campo de importe */
+export function simboloMoneda(moneda: CodigoMoneda = leerMoneda()) {
+  return (
+    formateador(false, moneda)
+      .formatToParts(0)
+      .find((p) => p.type === 'currency')?.value ?? moneda
+  )
+}
+
+/** "HOY · 18 JUN" / "01 JUNIO": cabeceras de la lista agrupada por día (móvil) */
+export function cabeceraDia(fecha: string) {
+  const [, mes, dia] = fecha.split('-').map(Number)
+  return esHoy(fecha)
+    ? `HOY · ${dos(dia)} ${MESES_CORTOS[mes - 1].toUpperCase()}`
+    : `${dos(dia)} ${MESES[mes - 1].toUpperCase()}`
+}
+
+/** Fecha de hoy en formato yyyy-MM-dd (zona horaria local) */
+export function hoyIso() {
+  const h = new Date()
+  return `${h.getFullYear()}-${dos(h.getMonth() + 1)}-${dos(h.getDate())}`
+}

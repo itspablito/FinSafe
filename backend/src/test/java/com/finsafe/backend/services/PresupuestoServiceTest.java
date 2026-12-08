@@ -5,6 +5,7 @@ import com.finsafe.backend.dtos.PresupuestoRespuestaDTO;
 import com.finsafe.backend.models.Presupuesto;
 import com.finsafe.backend.models.Transaccion;
 import com.finsafe.backend.models.Usuario;
+import com.finsafe.backend.repositories.GastoCompartidoRepository;
 import com.finsafe.backend.repositories.PresupuestoRepository;
 import com.finsafe.backend.repositories.TransaccionRepository;
 import com.finsafe.backend.repositories.UsuarioRepository;
@@ -34,6 +35,9 @@ class PresupuestoServiceTest {
 
     @Mock
     private UsuarioRepository usuarioRepository;
+
+    @Mock
+    private GastoCompartidoRepository gastoCompartidoRepository;
 
     @InjectMocks
     private PresupuestoService presupuestoService;
@@ -67,6 +71,36 @@ class PresupuestoServiceTest {
         assertEquals(new BigDecimal("1000"), res.getLimite());
         assertEquals(new BigDecimal("350"), res.getGastoAcumulado());
         assertEquals(new BigDecimal("650"), res.getSaldoDisponible());
+    }
+
+    @Test
+    void obtenerResumen_DescuentaLaParteDeLosGastosDeGrupo() {
+        Presupuesto p = new Presupuesto();
+        p.setLimite(new BigDecimal("1000"));
+
+        Transaccion gasto = new Transaccion();
+        gasto.setTipo("GASTO");
+        gasto.setValor(new BigDecimal("300"));
+        gasto.setFecha(LocalDate.of(2026, 12, 5));
+
+        Transaccion ingreso = new Transaccion();
+        ingreso.setTipo("INGRESO");
+        ingreso.setValor(new BigDecimal("5000"));
+        ingreso.setFecha(LocalDate.of(2026, 12, 1));
+
+        when(presupuestoRepository.findByUsuarioIdAndMesAndAnio(1L, 12, 2026)).thenReturn(Optional.of(p));
+        when(transaccionRepository.findByUsuarioId(1L)).thenReturn(List.of(gasto, ingreso));
+        when(gastoCompartidoRepository.sumarParteDelUsuario(
+                1L, LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31)))
+                .thenReturn(new BigDecimal("120"));
+
+        PresupuestoRespuestaDTO res = presupuestoService.obtenerResumenPresupuesto(1L, 12, 2026);
+
+        assertEquals(new BigDecimal("300"), res.getGastoPersonal());
+        assertEquals(new BigDecimal("120"), res.getGastoGrupos());
+        assertEquals(new BigDecimal("420"), res.getGastoAcumulado());
+        // Los ingresos no amplían el presupuesto: es un límite de gasto
+        assertEquals(new BigDecimal("580"), res.getSaldoDisponible());
     }
 
     @Test

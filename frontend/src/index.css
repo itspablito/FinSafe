@@ -46,3 +46,63 @@ button {
   font: inherit;
   cursor: pointer;
 }
+h3 {
+  margin: 0;
+}
+
+/* ---------- Botones compartidos (Figma: 46 px, radio 12, 13 px semibold) ---------- */
+.boton-primario,
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.boton-primario {
+  background: var(--azul);
+  border: none;
+  color: #fff;
+}
+
+.boton-primario:hover:not(:disabled) {
+  background: #1256cc;
+}
+
+.boton-secundario {
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+}
+
+.boton-secundario svg {
+  color: var(--azul);
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: var(--fondo-suave);
+}
+
+.boton-primario:disabled,
+.boton-secundario:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.alerta-error {
+  padding: 12px 14px;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b42318;
+}

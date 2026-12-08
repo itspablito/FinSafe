@@ -1,0 +1,1227 @@
+/* Presupuestos compartidos: 07 Mis grupos · 08 Gastos · 09 Invitar · 10 Liquidación */
+
+/* ---------- Móvil (por defecto) ---------- */
+.grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1104px;
+  padding-top: 8px;
+}
+
+.grupos--cargando {
+  opacity: 0.7;
+}
+
+.grupos-cargando-texto {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.solo-web {
+  display: none !important;
+}
+
+.grupos-volver {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0 0 -6px -2px;
+  color: var(--texto);
+}
+
+.grupos-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.grupos-cabecera h1 {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.grupos-cabecera p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.grupos-acciones {
+  display: flex;
+  gap: 16px;
+}
+
+.grupos-mas {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--azul);
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+}
+
+/* Te deben / Debes: una sola tarjeta partida en móvil */
+.grupos-saldos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 20px 18px;
+  background: var(--azul-claro);
+  border-radius: 18px;
+}
+
+.grupos-saldo + .grupos-saldo {
+  padding-left: 20px;
+  border-left: 1px solid var(--azul-pista);
+}
+
+.grupos-saldo p {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.grupos-saldo strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.grupos-titulo-lista {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.grupos-titulo-lista h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.grupos-titulo-lista span {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.grupos-lista {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.grupo-tarjeta {
+  display: block;
+  padding: 15px 15px 16px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  color: var(--texto);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.grupo-tarjeta:hover {
+  border-color: var(--azul-pista);
+  box-shadow: 0 4px 16px rgb(16 24 40 / 0.05);
+}
+
+.grupo-tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.grupo-tarjeta-cabecera > svg {
+  flex: none;
+  color: var(--texto-suave);
+}
+
+.grupo-tipo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--azul-claro);
+  border-radius: 12px;
+  color: var(--azul);
+}
+
+.grupo-tipo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.grupo-tarjeta-nombre {
+  flex: 1;
+  min-width: 0;
+}
+
+.grupo-tarjeta-nombre h3 {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grupo-tarjeta-nombre p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.grupo-tarjeta-cuerpo {
+  padding-top: 16px;
+}
+
+.grupo-tarjeta-etiqueta {
+  font-size: 11px;
+  color: var(--texto-suave);
+}
+
+.grupo-tarjeta-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.grupo-tarjeta-pie strong {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.grupo-tarjeta-pie > span {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--azul);
+}
+
+.grupos-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 32px 24px;
+  border: 1px dashed var(--borde);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.grupos-vacio h3 {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.grupos-vacio p {
+  max-width: 360px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.grupos-unirse-movil {
+  height: 52px;
+  margin-top: 8px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.grupos-unirse-movil svg {
+  color: var(--texto);
+}
+
+/* ---------- Detalle del grupo ---------- */
+.detalle-acciones {
+  display: none;
+}
+
+.detalle-cuerpo {
+  display: grid;
+  gap: 24px;
+}
+
+.detalle-tarjeta {
+  min-width: 0;
+}
+
+.detalle-total {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--azul-claro);
+  border-radius: 18px;
+}
+
+.detalle-total-etiqueta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.detalle-total strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.detalle-reparto {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  color: var(--texto-suave);
+}
+
+.detalle-reparto-cuota {
+  margin-top: 4px;
+  color: var(--azul);
+}
+
+.detalle-secciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  height: 46px;
+  margin-top: 20px;
+  padding: 4px;
+  background: var(--fondo-suave);
+  border-radius: 12px;
+}
+
+.detalle-secciones a {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.detalle-secciones a.active {
+  background: var(--fondo);
+  font-weight: 600;
+  color: var(--azul);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+}
+
+.detalle-subcabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 26px;
+}
+
+.detalle-subcabecera h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.detalle-subcabecera span {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.detalle-vacio {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.enlace-boton {
+  padding: 0;
+  background: none;
+  border: none;
+  font-weight: 500;
+  color: var(--azul);
+}
+
+/* Tablas: en móvil la de gastos se ve como lista */
+.detalle-tabla {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.detalle-tabla th {
+  padding: 0 0 10px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  color: var(--texto-suave);
+}
+
+.detalle-tabla td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.detalle-tabla .col-derecha {
+  text-align: right;
+}
+
+.detalle-tabla .celda-principal {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+.detalle-tabla .celda-importe {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.detalle-tabla .es-mio {
+  color: var(--azul);
+}
+
+.detalle-gastos thead,
+.detalle-gastos td:nth-child(2),
+.detalle-gastos td:nth-child(3) {
+  display: none;
+}
+
+.celda-gasto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.celda-gasto .icono-caja {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.celda-gasto-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.fila-pago .icono-caja {
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+.detalle-integrantes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.detalle-integrantes svg {
+  flex: none;
+  color: var(--azul);
+}
+
+.detalle-movil-acciones {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 12px;
+}
+
+.detalle-movil-acciones > * {
+  height: 52px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+/* Móvil · liquidación: solo el panel (como en el diseño 10) */
+.detalle--liquidacion .detalle-tarjeta {
+  display: none;
+}
+
+/* La liquidación vive en su propia pestaña en móvil */
+.detalle:not(.detalle--liquidacion) .liquidacion {
+  display: none;
+}
+
+/* ---------- Panel de liquidación ---------- */
+.liquidacion-titulo {
+  display: none;
+}
+
+.liquidacion-saldo {
+  padding: 18px 18px 16px;
+  background: var(--azul-claro);
+  border-radius: 18px;
+}
+
+.liquidacion-saldo-etiqueta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.liquidacion-saldo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.liquidacion-saldo-fila strong {
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.liquidacion-saldo-fila span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.liquidacion-saldo-nota {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--texto-suave);
+}
+
+.liquidacion-subtitulo {
+  margin-top: 30px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.liquidacion-tabla {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+
+.liquidacion-tabla th {
+  padding: 0 0 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--texto-suave);
+}
+
+.liquidacion-tabla td {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 12px;
+  text-align: right;
+  color: var(--texto-suave);
+}
+
+.liquidacion-tabla th:first-child,
+.liquidacion-tabla td:first-child {
+  text-align: left;
+}
+
+.liquidacion-tabla td:first-child {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+.liquidacion-tabla td:last-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.liquidacion-tabla td.es-mio {
+  color: var(--azul);
+}
+
+.liquidacion-deudas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liquidacion-deudas li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--fondo-suave);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.liquidacion-deudas svg {
+  flex: none;
+  color: var(--texto-suave);
+}
+
+.liquidacion-nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.liquidacion-deudas strong {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.liquidacion-vacio {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.liquidacion-boton {
+  width: 100%;
+  height: 52px;
+  margin-top: 24px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+/* ---------- Invitar ---------- */
+.invitar-codigo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+  background: var(--azul-claro);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.invitar-icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--fondo);
+  border-radius: 14px;
+  color: var(--azul);
+}
+
+.invitar-codigo p {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.invitar-codigo strong {
+  margin-top: 8px;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.invitar-copiar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 172px;
+  height: 36px;
+  margin-top: 14px;
+  background: var(--fondo);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.invitar-subtitulo {
+  margin-top: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.invitar-enlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin-top: 14px;
+  padding: 0 8px 0 15px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.invitar-enlace span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--texto-suave);
+}
+
+.invitar-enlace button {
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--azul);
+}
+
+.invitar-enlace button:hover {
+  background: var(--azul-claro);
+}
+
+.invitar-compartir {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.invitar-compartir .boton-primario {
+  height: 52px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.invitar-compartir .boton-primario svg {
+  display: none;
+}
+
+.invitar-aviso {
+  min-height: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--azul);
+}
+
+.invitar-privacidad {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 20px 18px;
+  background: var(--fondo-suave);
+  border-radius: 14px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.invitar-privacidad > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--texto);
+}
+
+.invitar-privacidad-titulo {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+.invitar .liquidacion {
+  display: none;
+}
+
+/* ---------- Formularios de los diálogos ---------- */
+.dialogo-fila {
+  display: grid;
+  gap: 19px;
+}
+
+.campo-etiqueta {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.reparto-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reparto-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reparto-lista label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.reparto-lista input {
+  width: 140px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  text-align: right;
+  outline: none;
+}
+
+.reparto-lista input:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-claro);
+}
+
+.reparto-total {
+  justify-content: flex-end !important;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.reparto-total--error {
+  color: #b42318;
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .grupos {
+    gap: 0;
+    padding-top: 1px;
+  }
+
+  .solo-web {
+    display: inline-flex !important;
+  }
+
+  .solo-movil,
+  .grupos-volver,
+  .grupos-unirse-movil,
+  .detalle-movil-acciones {
+    display: none !important;
+  }
+
+  .grupos-cabecera h1 {
+    font-size: 30px;
+  }
+
+  .grupos-cabecera p {
+    margin-top: 7px;
+    font-size: 14px;
+  }
+
+  .grupos-acciones {
+    margin-top: 4px;
+  }
+
+  .grupos-acciones .boton-secundario {
+    min-width: 176px;
+  }
+
+  .grupos-acciones .boton-primario {
+    min-width: 172px;
+  }
+
+  .alerta-error {
+    margin-top: 24px;
+  }
+
+  /* 07 · Saldos entre grupos */
+  .grupos-saldos {
+    gap: 24px;
+    margin-top: 44px;
+    padding: 0;
+    background: none;
+  }
+
+  .grupos-saldo,
+  .grupos-saldo + .grupos-saldo {
+    height: 124px;
+    padding: 20px 24px;
+    background: var(--azul-claro);
+    border: 0;
+    border-radius: 18px;
+  }
+
+  .grupos-saldo p {
+    font-size: 13px;
+  }
+
+  .grupos-saldo strong {
+    margin-top: 10px;
+    font-size: 32px;
+  }
+
+  .grupos-titulo-lista {
+    margin-top: 39px;
+  }
+
+  .grupos-titulo-lista h2 {
+    font-size: 20px;
+  }
+
+  .grupos-titulo-lista span {
+    font-size: 13px;
+  }
+
+  .grupos-lista {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .grupo-tarjeta {
+    padding: 23px 23px 30px;
+  }
+
+  .grupo-tarjeta-cabecera {
+    gap: 18px;
+    padding-bottom: 29px;
+  }
+
+  .grupo-tarjeta-cabecera > svg {
+    margin-right: 2px;
+  }
+
+  .grupo-tipo {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .grupo-tipo svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .grupo-tarjeta-nombre h3 {
+    font-size: 20px;
+  }
+
+  .grupo-tarjeta-nombre p {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  .grupo-tarjeta-cuerpo {
+    padding-top: 23px;
+  }
+
+  .grupo-tarjeta-etiqueta {
+    font-size: 12px;
+  }
+
+  .grupo-tarjeta-total {
+    display: block !important;
+    margin-top: 8px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .grupo-tarjeta-pie {
+    margin-top: 26px;
+  }
+
+  .grupo-tarjeta-pie strong {
+    font-size: 14px;
+  }
+
+  .grupo-tarjeta-pie > span {
+    font-size: 13px;
+  }
+
+  .grupos-vacio {
+    margin-top: 20px;
+  }
+
+  /* 08 / 10 · Detalle */
+  .detalle-acciones {
+    display: flex;
+  }
+
+  .detalle-cuerpo {
+    grid-template-columns: minmax(0, 704fr) minmax(300px, 376fr);
+    align-items: start;
+    margin-top: 44px;
+  }
+
+  .detalle-tarjeta,
+  .detalle--liquidacion .detalle-tarjeta {
+    display: block;
+    padding: 23px 23px 30px;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .detalle-total {
+    align-items: flex-start;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+
+  .detalle-total-etiqueta {
+    font-size: 14px;
+  }
+
+  .detalle-total strong {
+    margin-top: 8px;
+    font-size: 36px;
+  }
+
+  .detalle-reparto {
+    margin-top: 34px;
+    font-size: 13px;
+  }
+
+  .detalle-reparto-cuota {
+    margin-top: 8px;
+  }
+
+  .detalle-secciones {
+    margin-top: 22px;
+  }
+
+  .detalle-subcabecera {
+    margin-top: 30px;
+  }
+
+  .detalle-subcabecera h2 {
+    font-size: 18px;
+  }
+
+  .detalle-tabla {
+    width: calc(100% + 46px);
+    margin: 18px -23px 0;
+  }
+
+  .detalle-tabla th {
+    padding: 12px 23px;
+    background: var(--fondo-suave);
+    font-size: 10px;
+  }
+
+  .detalle-tabla td {
+    padding: 15px 0;
+    font-size: 13px;
+  }
+
+  .detalle-tabla td:first-child {
+    padding-left: 23px;
+  }
+
+  .detalle-tabla td:last-child {
+    padding-right: 23px;
+  }
+
+  .detalle-tabla .celda-principal {
+    font-size: 14px;
+  }
+
+  .detalle-tabla .celda-importe {
+    font-size: 14px;
+  }
+
+  .detalle-gastos thead {
+    display: table-header-group;
+  }
+
+  .detalle-gastos td:nth-child(2),
+  .detalle-gastos td:nth-child(3) {
+    display: table-cell;
+  }
+
+  .celda-gasto-meta {
+    display: none;
+  }
+
+  .celda-gasto .icono-caja {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .detalle-integrantes {
+    margin-top: 44px;
+    font-size: 13px;
+  }
+
+  .detalle-vacio {
+    margin-top: 24px;
+  }
+
+  /* Panel de liquidación siempre visible en escritorio */
+  .detalle:not(.detalle--liquidacion) .liquidacion,
+  .invitar .liquidacion,
+  .liquidacion {
+    display: block;
+    padding: 22px 23px 26px;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+  }
+
+  .liquidacion-titulo {
+    display: block;
+    margin-bottom: 21px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .liquidacion-saldo {
+    padding: 15px 18px 16px;
+    border-radius: 14px;
+  }
+
+  .liquidacion-saldo-fila {
+    margin-top: 4px;
+  }
+
+  .liquidacion-saldo-fila span {
+    font-size: 12px;
+  }
+
+  .liquidacion-tabla {
+    margin-top: 28px;
+  }
+
+  .liquidacion-subtitulo {
+    margin-top: 38px;
+  }
+
+  .liquidacion-deudas li {
+    min-height: 52px;
+  }
+
+  .liquidacion-boton {
+    height: 46px;
+    margin-top: 34px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  /* 09 · Invitar */
+  .invitar-tarjeta {
+    padding: 27px;
+  }
+
+  .invitar-codigo {
+    padding: 24px;
+  }
+
+  .invitar-icono {
+    width: 48px;
+    height: 48px;
+  }
+
+  .invitar-codigo p {
+    margin-top: 21px;
+  }
+
+  .invitar-codigo strong {
+    margin-top: 6px;
+    font-size: 40px;
+  }
+
+  .invitar-copiar {
+    width: 192px;
+    height: 46px;
+    margin-top: 8px;
+    border-color: var(--borde);
+    border-radius: 12px;
+    color: var(--texto);
+  }
+
+  .invitar-copiar svg {
+    color: var(--azul);
+  }
+
+  .invitar-subtitulo {
+    margin-top: 33px;
+    font-size: 17px;
+  }
+
+  .invitar-enlace {
+    height: 54px;
+    margin-top: 16px;
+  }
+
+  .invitar-compartir {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 27px;
+  }
+
+  .invitar-compartir .boton-primario {
+    width: 240px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .invitar-compartir .boton-primario svg {
+    display: block;
+  }
+
+  .invitar-privacidad {
+    margin-top: 51px;
+    padding: 19px 18px 21px;
+    font-size: 12px;
+  }
+
+  .invitar-privacidad-titulo {
+    font-size: 13px;
+  }
+
+  .dialogo-fila {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
