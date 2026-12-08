@@ -29,6 +29,11 @@ public class GastoCompartido {
     @Column(nullable = false)
     private TipoDistribucion tipoDistribucion;
 
+    // true si es un pago entre integrantes (saldar una deuda), no un consumo:
+    // no cuenta en el presupuesto personal. El default rellena las filas existentes.
+    @Column(name = "es_pago", nullable = false, columnDefinition = "boolean not null default false")
+    private boolean esPago = false;
+
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "grupo_id", nullable = false)
@@ -52,6 +57,8 @@ public class GastoCompartido {
     public void setFecha(LocalDate fecha) { this.fecha = fecha; }
     public TipoDistribucion getTipoDistribucion() { return tipoDistribucion; }
     public void setTipoDistribucion(TipoDistribucion tipoDistribucion) { this.tipoDistribucion = tipoDistribucion; }
+    public boolean isEsPago() { return esPago; }
+    public void setEsPago(boolean esPago) { this.esPago = esPago; }
     public Grupo getGrupo() { return grupo; }
     public void setGrupo(Grupo grupo) { this.grupo = grupo; }
     public Usuario getPagador() { return pagador; }

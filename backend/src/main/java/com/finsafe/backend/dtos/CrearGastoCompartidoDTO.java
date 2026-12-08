@@ -27,6 +27,9 @@ public class CrearGastoCompartidoDTO {
     @NotNull(message = "El tipo de distribución es obligatorio (PARTES_IGUALES o MONTOS_EXACTOS)")
     private TipoDistribucion tipoDistribucion;
 
+    // Opcional: true cuando se registra un pago entre integrantes (no cuenta como consumo)
+    private Boolean esPago;
+
     // Opcional si es PARTES_IGUALES; obligatorio si es MONTOS_EXACTOS
     @Valid
     private List<DetalleDistribucionDTO> detalles;
@@ -42,6 +45,8 @@ public class CrearGastoCompartidoDTO {
     public void setPagadorId(Long pagadorId) { this.pagadorId = pagadorId; }
     public TipoDistribucion getTipoDistribucion() { return tipoDistribucion; }
     public void setTipoDistribucion(TipoDistribucion tipoDistribucion) { this.tipoDistribucion = tipoDistribucion; }
+    public Boolean getEsPago() { return esPago; }
+    public void setEsPago(Boolean esPago) { this.esPago = esPago; }
     public List<DetalleDistribucionDTO> getDetalles() { return detalles; }
     public void setDetalles(List<DetalleDistribucionDTO> detalles) { this.detalles = detalles; }
 }
