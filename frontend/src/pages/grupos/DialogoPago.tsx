@@ -58,6 +58,7 @@ export default function DialogoPago({ grupo, deudas, onCerrar, onGuardado }: Pro
         pagadorId: deuda.deudorId,
         tipoDistribucion: 'MONTOS_EXACTOS',
         detalles: [{ usuarioId: deuda.acreedorId, monto: m }],
+        esPago: true,
       })
       onGuardado()
     } catch (err) {

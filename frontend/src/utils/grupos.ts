@@ -46,8 +46,8 @@ export const textoIntegrantes = (n: number) => `${n} integrante${n === 1 ? '' : 
 export const gastosDelMes = (gastos: GastoCompartido[], clave: string) =>
   gastos.filter((g) => g.fecha.startsWith(clave) && !esPago(g))
 
-/** Los pagos entre integrantes se registran como un gasto "Pago: …" (ver registrarPago) */
-export const esPago = (g: GastoCompartido) => g.descripcion.startsWith('Pago: ')
+/** Pago entre integrantes (DialogoPago). Los anteriores al campo esPago se reconocen por la descripción */
+export const esPago = (g: GastoCompartido) => g.esPago === true || g.descripcion.startsWith('Pago: ')
 
 /** "FS-7K2P": el código se muestra partido para leerlo mejor; se copia sin guion */
 export const codigoLegible = (codigo: string) =>

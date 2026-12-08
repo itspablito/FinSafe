@@ -1,7 +1,7 @@
 import type { SegmentoDona } from '../components/DonaCategorias'
 import type { CategoriaFinanciera, PresupuestoRespuesta, TipoTransaccion, Transaccion } from '../types'
 import { CATEGORIAS, COLORES_DONA } from './categorias'
-import { claveMes } from './formato'
+import { claveMes, formatearMonedaCorta } from './formato'
 
 export interface Periodo {
   mes: number
@@ -83,3 +83,12 @@ export function exportarCsv(lista: Transaccion[], nombreArchivo: string) {
 /** % del presupuesto mensual ya gastado (0–100) */
 export const porcentajeUsado = (p: PresupuestoRespuesta | null) =>
   p && p.limite > 0 ? Math.min(100, (p.gastoAcumulado / p.limite) * 100) : 0
+
+/** Enlace "Configurar": abre el perfil con el mes que se está consultando */
+export const rutaConfigurarPresupuesto = (p: Periodo) => `/perfil?mes=${p.mes}&anio=${p.anio}`
+
+/** "645 € de 1.500 € utilizados · 120 € de grupos" */
+export function notaPresupuesto(p: PresupuestoRespuesta) {
+  const base = `${formatearMonedaCorta(p.gastoAcumulado)} de ${formatearMonedaCorta(p.limite)} utilizados`
+  return p.gastoGrupos ? `${base} · ${formatearMonedaCorta(p.gastoGrupos)} de grupos` : base
+}

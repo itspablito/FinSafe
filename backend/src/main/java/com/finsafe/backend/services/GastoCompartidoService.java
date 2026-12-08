@@ -59,6 +59,7 @@ public class GastoCompartidoService {
         gasto.setMontoTotal(dto.getMontoTotal());
         gasto.setFecha(dto.getFecha());
         gasto.setTipoDistribucion(dto.getTipoDistribucion());
+        gasto.setEsPago(Boolean.TRUE.equals(dto.getEsPago()));
         gasto.setGrupo(grupo);
         gasto.setPagador(pagador);
 

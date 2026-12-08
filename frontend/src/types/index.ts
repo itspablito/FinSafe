@@ -61,7 +61,10 @@ export interface PresupuestoDTO {
 }
 
 export interface PresupuestoRespuesta extends PresupuestoDTO {
+  /** Gastos personales + parte propia de los gastos de grupo del mes */
   gastoAcumulado: number
+  gastoPersonal?: number
+  gastoGrupos?: number
   saldoDisponible: number
 }
 
@@ -103,6 +106,8 @@ export interface GastoCompartido {
   tipoDistribucion: TipoDistribucion
   pagador: Usuario
   distribucion: DetalleGasto[]
+  /** Pago entre integrantes para saldar una deuda (no es un consumo) */
+  esPago?: boolean
 }
 
 export interface CrearGastoCompartido {
@@ -112,6 +117,7 @@ export interface CrearGastoCompartido {
   pagadorId: number
   tipoDistribucion: TipoDistribucion
   detalles?: { usuarioId: number; monto: number }[]
+  esPago?: boolean
 }
 
 export interface SaldoParticipante {
