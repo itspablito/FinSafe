@@ -1,0 +1,194 @@
+/* ---------- Móvil (por defecto) ---------- */
+.sidebar,
+.app-cabecera {
+  display: none;
+}
+
+.app-main {
+  padding: 16px 24px 104px;
+}
+
+.nav-inferior {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 72px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--fondo);
+  border-top: 1px solid var(--borde);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+
+.nav-inferior .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.nav-inferior .nav-item.activo {
+  color: var(--azul);
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .app {
+    display: grid;
+    grid-template-columns: 256px 1fr;
+  }
+
+  .nav-inferior {
+    display: none;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 36px 16px 24px;
+    border-right: 1px solid var(--borde);
+  }
+
+  .sidebar-marca {
+    padding: 0 12px;
+  }
+
+  .logo {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--azul);
+  }
+
+  .lema {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 56px;
+  }
+
+  .sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+
+  .sidebar .nav-item.activo {
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-weight: 600;
+  }
+
+  .privacidad {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 17px 14px;
+    background: var(--fondo-suave);
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+
+  .sidebar-cuenta {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    padding: 20px 12px 0;
+    border-top: 1px solid var(--borde);
+  }
+
+  .sidebar-cuenta strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sidebar-cuenta span {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  .enlace {
+    align-self: flex-start;
+    margin-top: 10px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--azul);
+  }
+
+  .app-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 88px;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .app-titulo {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .app-migas {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  .campana {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--fondo-suave);
+    border: none;
+    border-radius: 12px;
+    color: var(--texto-suave);
+  }
+
+  .app-main {
+    padding: 29px 40px 40px;
+  }
+}
+
+/* ---------- Botón PDF = imprimir ---------- */
+@media print {
+  .sidebar,
+  .app-cabecera,
+  .nav-inferior,
+  .dash-acciones {
+    display: none !important;
+  }
+
+  .app {
+    display: block;
+  }
+}
