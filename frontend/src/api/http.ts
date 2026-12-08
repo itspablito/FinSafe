@@ -7,14 +7,50 @@ export class ApiError extends Error {
   }
 }
 
+export const CLAVE_TOKEN = 'token'
+export const CLAVE_USUARIO = 'usuario'
+
+const leerToken = () => {
+  try {
+    return localStorage.getItem(CLAVE_TOKEN)
+  } catch {
+    return null
+  }
+}
+
+// El backend responde texto plano en sus errores, pero las validaciones de
+// Spring (@Valid) devuelven JSON: se extrae un mensaje legible en ambos casos.
+function mensajeDeError(cuerpo: string, status: number) {
+  try {
+    const json = JSON.parse(cuerpo)
+    if (typeof json === 'string') return json
+    if (json?.message) return String(json.message)
+    if (status === 400) return 'Revisa los datos ingresados.'
+  } catch {
+    if (cuerpo.trim()) return cuerpo
+  }
+  return `Error ${status}`
+}
+
 export async function http<T>(url: string, options: RequestInit = {}): Promise<T> {
+  const token = leerToken()
   const res = await fetch(`/api${url}`, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...options.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
   })
+
   if (!res.ok) {
-    const mensaje = await res.text() // el backend responde texto plano en los errores
-    throw new ApiError(mensaje || `Error ${res.status}`, res.status)
+    // 403 con token = token inválido o vencido (24 h): se cierra la sesión
+    if (res.status === 403 && token) {
+      localStorage.removeItem(CLAVE_TOKEN)
+      localStorage.removeItem(CLAVE_USUARIO)
+      window.location.assign('/login')
+    }
+    throw new ApiError(mensajeDeError(await res.text(), res.status), res.status)
   }
   return res.json() as Promise<T>
 }

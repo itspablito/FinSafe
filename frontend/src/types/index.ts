@@ -38,6 +38,14 @@ export interface UsuarioApi {
   passwordHash?: string
 }
 
+// Respuesta de POST /api/usuarios/login (autenticación JWT)
+export interface LoginRespuesta {
+  mensaje: string
+  token: string
+  usuarioId: number
+  nombre: string
+}
+
 // Lo que el frontend guarda y usa (sin el hash)
 export interface Usuario {
   id: number
