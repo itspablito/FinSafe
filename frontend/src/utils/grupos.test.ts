@@ -43,6 +43,8 @@ describe('iconos deducidos del nombre', () => {
     expect(iconoGasto('Cena en Alfama')).toBe('food')
     expect(iconoGasto('Luz e internet')).toBe('bill')
     expect(iconoGasto('Taxi al aeropuerto')).toBe('car')
+    expect(iconoGasto('Limpieza del piso')).toBe('home')
+    expect(iconoGasto('Café y cine')).toBe('coffee')
     expect(iconoGasto('Regalo')).toBe('wallet')
   })
 })
@@ -58,6 +60,8 @@ describe('nombres de integrantes', () => {
     const grupo = { integrantes: [marta, luis, ana] } as Grupo
     expect(listaIntegrantes(grupo, 1)).toBe('Ana (tú), Luis y Marta')
     expect(listaIntegrantes({ integrantes: [ana] } as Grupo, 1)).toBe('Ana (tú)')
+    expect(listaIntegrantes({ integrantes: [ana, marta, luis] } as Grupo, 1)).toBe('Ana (tú), Luis y Marta')
+    expect(listaIntegrantes({ integrantes: [] } as unknown as Grupo, 1)).toBe('')
   })
 
   it('pluraliza el número de integrantes', () => {
