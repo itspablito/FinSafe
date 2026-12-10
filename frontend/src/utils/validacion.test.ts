@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validarContrasenaNueva, validarCorreo } from './validacion'
+import { esCorreo, validarContrasenaNueva, validarCorreo } from './validacion'
 
 describe('validarCorreo', () => {
   it('pide el correo si está vacío', () => {
@@ -30,5 +30,31 @@ describe('validarContrasenaNueva', () => {
 
   it('acepta una contraseña que cumple la regla', () => {
     expect(validarContrasenaNueva('segura2026')).toBeUndefined()
+  })
+})
+
+describe('esCorreo', () => {
+  it('acepta correos con un punto en el dominio', () => {
+    expect(esCorreo('a@b.c')).toBe(true)
+    expect(esCorreo('ana.garcia@correo.com.co')).toBe(true)
+    expect(esCorreo('x@a.b.')).toBe(true)
+  })
+
+  it('rechaza los mismos casos que la expresión anterior', () => {
+    expect(esCorreo('@correo.com')).toBe(false)
+    expect(esCorreo('ana@@correo.com')).toBe(false)
+    expect(esCorreo('ana@co@rreo.com')).toBe(false)
+    expect(esCorreo('ana@.com')).toBe(false)
+    expect(esCorreo('ana@correo.')).toBe(false)
+    expect(esCorreo('ana@correo')).toBe(false)
+    expect(esCorreo('ana@cor reo.com')).toBe(false)
+    expect(esCorreo('ana\t@correo.com')).toBe(false)
+  })
+
+  it('responde rápido con textos largos y maliciosos', () => {
+    const inicio = performance.now()
+    expect(esCorreo(`${'a@'.repeat(50000)}`)).toBe(false)
+    expect(esCorreo(`a@${'.'.repeat(100000)}`)).toBe(true)
+    expect(performance.now() - inicio).toBeLessThan(200)
   })
 })
