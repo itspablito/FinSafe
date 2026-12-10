@@ -108,4 +108,41 @@ class PresupuestoServiceTest {
         when(presupuestoRepository.findByUsuarioIdAndMesAndAnio(1L, 1, 2026)).thenReturn(Optional.empty());
         assertThrows(RuntimeException.class, () -> presupuestoService.obtenerResumenPresupuesto(1L, 1, 2026));
     }
+
+    // ---- FIN-34: casos de error y ramas pendientes ----
+
+    @Test
+    void configurarPresupuesto_UsuarioInexistente_LanzaExcepcion() {
+        PresupuestoDTO dto = new PresupuestoDTO();
+        when(usuarioRepository.findById(9L)).thenReturn(Optional.empty());
+        assertThrows(RuntimeException.class, () -> presupuestoService.configurarPresupuesto(9L, dto));
+        verify(presupuestoRepository, never()).save(any());
+    }
+
+    @Test
+    void obtenerResumen_IgnoraGastosDeOtroMesOAnio() {
+        Presupuesto p = new Presupuesto();
+        p.setLimite(new BigDecimal("500"));
+
+        Transaccion delMes = new Transaccion();
+        delMes.setTipo("GASTO");
+        delMes.setValor(new BigDecimal("100"));
+        delMes.setFecha(LocalDate.of(2026, 12, 10));
+        Transaccion otroMes = new Transaccion();
+        otroMes.setTipo("GASTO");
+        otroMes.setValor(new BigDecimal("70"));
+        otroMes.setFecha(LocalDate.of(2026, 11, 30));
+        Transaccion otroAnio = new Transaccion();
+        otroAnio.setTipo("gasto");
+        otroAnio.setValor(new BigDecimal("30"));
+        otroAnio.setFecha(LocalDate.of(2025, 12, 10));
+
+        when(presupuestoRepository.findByUsuarioIdAndMesAndAnio(1L, 12, 2026)).thenReturn(Optional.of(p));
+        when(transaccionRepository.findByUsuarioId(1L)).thenReturn(List.of(delMes, otroMes, otroAnio));
+
+        PresupuestoRespuestaDTO res = presupuestoService.obtenerResumenPresupuesto(1L, 12, 2026);
+
+        assertEquals(new BigDecimal("100"), res.getGastoPersonal());
+        assertEquals(new BigDecimal("400"), res.getSaldoDisponible());
+    }
 }
