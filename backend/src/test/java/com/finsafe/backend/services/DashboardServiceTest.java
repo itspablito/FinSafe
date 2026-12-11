@@ -62,4 +62,30 @@ class DashboardServiceTest {
         assertEquals(2, resumen.getDistribucionGastosPorCategoria().size());
         assertEquals(75.0, resumen.getDistribucionGastosPorCategoria().get(0).getPorcentaje());
     }
+
+    // ---- FIN-34: casos de error y ramas pendientes ----
+
+    @Test
+    void obtenerResumenUsuario_UsuarioInexistente_LanzaExcepcion() {
+        when(usuarioRepository.findById(9L)).thenReturn(Optional.empty());
+        assertThrows(RuntimeException.class, () -> dashboardService.obtenerResumenUsuario(9L));
+    }
+
+    @Test
+    void obtenerResumenUsuario_GastosEnCero_PorcentajeCero() {
+        Usuario u = new Usuario();
+        u.setId(1L);
+        Transaccion gratis = new Transaccion();
+        gratis.setTipo("GASTO");
+        gratis.setCategoria(CategoriaFinanciera.OTROS_GASTOS);
+        gratis.setValor(BigDecimal.ZERO);
+
+        when(usuarioRepository.findById(1L)).thenReturn(Optional.of(u));
+        when(transaccionRepository.findByUsuarioId(1L)).thenReturn(List.of(gratis));
+
+        DashboardResumenDTO resumen = dashboardService.obtenerResumenUsuario(1L);
+
+        assertEquals(1, resumen.getDistribucionGastosPorCategoria().size());
+        assertEquals(0.0, resumen.getDistribucionGastosPorCategoria().get(0).getPorcentaje());
+    }
 }

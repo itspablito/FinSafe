@@ -75,6 +75,10 @@ describe('leerImporte', () => {
     expect(leerImporte('1,500.50', 'USD')).toBe(1500.5)
   })
 
+  it('devuelve null si el número no es finito', () => {
+    expect(leerImporte('9'.repeat(400), 'EUR')).toBeNull()
+  })
+
   it('devuelve null si el campo está vacío', () => {
     expect(leerImporte('', 'EUR')).toBeNull()
     expect(leerImporte('€', 'EUR')).toBeNull()
@@ -114,5 +118,25 @@ describe('alTeclearImporte', () => {
     expect(teclear('', '2500.5', 6, 'insertFromPaste', '2500.5').guardado).toBe('2.500,50')
     expect(teclear('', '$ 1,500', 7, 'insertFromPaste', '$ 1,500').guardado).toBe('1.500')
     expect(teclear('', 'abc', 3, 'insertFromPaste', 'abc').guardado).toBe('')
+  })
+
+  it('pegado sin parte entera ni datos del evento (arrastrar y soltar)', () => {
+    expect(teclear('', ',50', 3, 'insertFromPaste', ',50').guardado).toBe('0,50')
+    expect(teclear('', '1500', 4, 'insertFromDrop').guardado).toBe('1.500')
+  })
+
+  it('descarta un valor pegado que no es un número finito', () => {
+    const enorme = '9'.repeat(400)
+    expect(teclear('', enorme, 400, 'insertFromPaste', enorme).guardado).toBe('')
+  })
+
+  it('sin posición de cursor ni foco no recoloca el cursor', () => {
+    const input = { value: '1234', selectionStart: null, setSelectionRange: vi.fn() }
+    vi.stubGlobal('document', { activeElement: null })
+    const guardar = vi.fn()
+    const evento = { target: input, nativeEvent: { inputType: 'insertText', data: '4' } } as unknown as ChangeEvent<HTMLInputElement>
+    alTeclearImporte('123', guardar, 'EUR')(evento)
+    expect(guardar).toHaveBeenCalledWith('1.234')
+    expect(input.setSelectionRange).not.toHaveBeenCalled()
   })
 })

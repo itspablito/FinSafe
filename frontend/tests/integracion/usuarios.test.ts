@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { ApiError, CLAVE_TOKEN } from '../../src/api/http'
 import { usuarioService } from '../../src/api/usuarioService'
+import { sesionSegura } from '../../src/utils/sesion'
 import { cerrarSesion, correoUnico, crearUsuarioConSesion, guardarSesion, type UsuarioDePrueba } from './ayudas'
 import { redirecciones } from './setup'
 
@@ -39,6 +40,8 @@ describe('Usuarios: registro, inicio de sesión y perfil (FIN-1, FIN-2, FIN-3, F
     expect(r.token).toMatch(/^[\w-]+\.[\w-]+\.[\w-]+$/)
     expect(Number.isInteger(r.usuarioId)).toBe(true)
     expect(r.nombre).toBe('Laura Registro')
+    // FIN-34: la respuesta real del backend pasa la validación que se aplica antes de guardar la sesión
+    expect(sesionSegura(r, correo)?.usuario).toEqual({ id: r.usuarioId, nombre: 'Laura Registro', correoElectronico: correo })
   })
 
   it('rechaza una contraseña incorrecta (401)', async () => {
