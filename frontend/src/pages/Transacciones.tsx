@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AccionesPeriodo from '../components/AccionesPeriodo'
+import DialogoMovimientoRapido from '../components/DialogoMovimientoRapido'
+import EstadoVacio from '../components/EstadoVacio'
 import Icono from '../components/Icono'
 import PanelDona from '../components/PanelDona'
 import TarjetasResumen from '../components/TarjetasResumen'
@@ -51,8 +53,9 @@ export default function Transacciones() {
   const [filtro, setFiltro] = useState<Filtro>('TODOS')
   const [pagina, setPagina] = useState(1)
   const [visiblesMovil, setVisiblesMovil] = useState(LOTE_MOVIL)
+  const [abiertoRapido, setAbiertoRapido] = useState(false)
 
-  const { cargando, error, transacciones, presupuesto } = useDashboard(
+  const { cargando, error, transacciones, presupuesto, recargar } = useDashboard(
     usuario!.id,
     periodo.mes,
     periodo.anio,
@@ -83,6 +86,12 @@ export default function Transacciones() {
   const reiniciarPaginas = () => {
     setPagina(1)
     setVisiblesMovil(LOTE_MOVIL)
+  }
+
+  const limpiarFiltros = () => {
+    setBusqueda('')
+    setFiltro('TODOS')
+    reiniciarPaginas()
   }
 
   return (
@@ -184,12 +193,23 @@ export default function Transacciones() {
           </div>
 
           {filtrados.length === 0 ? (
-            <p className="vacio mov-vacio">
-              {datos.delMes.length === 0
-                ? `No hay movimientos en ${etiquetaPeriodo}.`
-                : 'Ningún movimiento coincide con la búsqueda.'}{' '}
-              <Link to="/transacciones/nuevo">Registrar uno</Link>
-            </p>
+            datos.delMes.length === 0 ? (
+              <EstadoVacio
+                icono={<Icono nombre="wallet" tamano={24} />}
+                titulo={`Sin movimientos en ${etiquetaPeriodo}`}
+                descripcion="Registra tus ingresos y gastos de este mes para consultar el detalle y filtrar por categoría."
+                textoAccion="+ Registrar movimiento"
+                onAccion={() => setAbiertoRapido(true)}
+              />
+            ) : (
+              <EstadoVacio
+                icono={<Icono nombre="search" tamano={24} />}
+                titulo="Sin resultados"
+                descripcion="Ningún movimiento coincide con tu búsqueda o filtro actual."
+                textoAccion="Limpiar filtros"
+                onAccion={limpiarFiltros}
+              />
+            )
           ) : (
             <>
               <table className="tabla">
@@ -300,6 +320,14 @@ export default function Transacciones() {
           Nuevo movimiento
         </Link>
       </footer>
+
+      {abiertoRapido && (
+        <DialogoMovimientoRapido
+          usuarioId={usuario!.id}
+          onCerrar={() => setAbiertoRapido(false)}
+          onGuardado={recargar}
+        />
+      )}
     </div>
   )
 }

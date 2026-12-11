@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ApiError } from '../api/http'
 import { presupuestoService } from '../api/presupuestoService'
 import { transaccionService } from '../api/transaccionService'
@@ -14,6 +14,11 @@ interface Estado {
 export function useDashboard(usuarioId: number, mes: number, anio: number) {
   const clave = `${usuarioId}-${anio}-${mes}`
   const [estado, setEstado] = useState<Estado | null>(null)
+  const [recarga, setRecarga] = useState(0)
+
+  const recargar = useCallback(() => {
+    setRecarga((n) => n + 1)
+  }, [])
 
   useEffect(() => {
     let cancelado = false
@@ -52,12 +57,13 @@ export function useDashboard(usuarioId: number, mes: number, anio: number) {
     return () => {
       cancelado = true
     }
-  }, [clave, usuarioId, mes, anio])
+  }, [clave, usuarioId, mes, anio, recarga])
 
   return {
     cargando: estado?.clave !== clave,
     error: estado?.error ?? null,
     transacciones: estado?.transacciones ?? [],
     presupuesto: estado?.presupuesto ?? null,
+    recargar,
   }
 }
