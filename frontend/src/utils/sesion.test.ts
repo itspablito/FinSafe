@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { LoginRespuesta } from '../types'
-import { leerUsuarioGuardado, limpiarTexto, sesionSegura, tokenValido, usuarioSeguro } from './sesion'
+import { leerUsuarioGuardado, limpiarTexto, sesionSegura, tokenSeguro, tokenValido, usuarioSeguro } from './sesion'
 
 const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmFAY29ycmVvLmNvbSJ9.c2lnbmF0dXJhLWRlLXBydWViYQ'
 const respuesta = (r: Partial<LoginRespuesta> = {}): LoginRespuesta => ({
@@ -9,6 +9,17 @@ const respuesta = (r: Partial<LoginRespuesta> = {}): LoginRespuesta => ({
   usuarioId: 7,
   nombre: 'Ana García',
   ...r,
+})
+
+describe('tokenSeguro', () => {
+  it('devuelve el mismo JWT reconstruido', () => {
+    expect(tokenSeguro(JWT)).toBe(JWT)
+  })
+  it('rechaza lo que no es un JWT', () => {
+    expect(tokenSeguro(undefined)).toBeNull()
+    expect(tokenSeguro('<script>.b.c')).toBeNull()
+    expect(tokenSeguro(`${JWT}\n`)).toBeNull()
+  })
 })
 
 describe('tokenValido', () => {

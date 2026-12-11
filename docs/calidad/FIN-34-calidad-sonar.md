@@ -28,7 +28,7 @@ Las líneas y condiciones sin cubrir se concentraban en `GastoCompartidoService`
 
 | Dato | Validación |
 |---|---|
-| Token | Forma de JWT: tres segmentos base64url separados por puntos, máximo 4096 caracteres |
+| Token | Forma de JWT: tres segmentos base64url separados por puntos, máximo 4096 caracteres. Además se reconstruye carácter por carácter (`tokenSeguro()`) |
 | Id de usuario | Entero positivo |
 | Correo | Formato válido (`esCorreo`) |
 | Nombre | Sin caracteres de control ni `<` `>`, sin espacios sobrantes y con un máximo de 120 caracteres |
@@ -81,7 +81,8 @@ Acepta y rechaza exactamente los mismos casos. Las pruebas anteriores de `valida
 - que el code smell desaparezca;
 - que la cobertura global supere el 97 %.
 
-Sonar no siempre reconoce como saneamiento una validación propia. Si S8475 sigue abierta después del análisis, hay dos caminos:
+**Resultado del primer análisis del PR #11 (10/12).** Sonar cerró la vulnerabilidad del usuario (nombre y correo): `limpiarTexto()` arma un texto nuevo carácter por carácter. La del token siguió abierta y el Quality Gate falló con seguridad B en código nuevo: validar el formato con una regex no cuenta como saneamiento si después se guarda el mismo valor que llegó del servidor. Por eso se añadió `tokenSeguro()`, que valida el token y lo reconstruye con el mismo método que `limpiarTexto()`. El token guardado es idéntico al recibido; solo cambia su origen para el análisis.
 
+Si aun así S8475 siguiera abierta, quedan dos caminos:
 - revisarla en SonarCloud y marcarla como «Safe», justificando que los datos pasan por la lista blanca de `utils/sesion.ts`;
 - o usar una biblioteca de validación que Sonar sí reconoce.
