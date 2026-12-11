@@ -13,7 +13,7 @@
   - conecta al *Session pooler* de Supabase por SSL;
   - usa un pool chico de 5 conexiones (el plan gratuito comparte un cupo pequeño);
   - no muestra el SQL en el log.
-- **Configuración local intacta:** sin el perfil, el backend sigue usando el PostgreSQL local de `application.properties`, igual que la CI y las pruebas.
+- **Configuración local intacta:** sin el perfil, el backend sigue usando el PostgreSQL local de `application.properties`, igual que la CI y las pruebas. Desde el 11/12 su contraseña tampoco está en el repositorio: llega por `SPRING_DATASOURCE_PASSWORD` (R3).
 - **Cómo funciona el login:**
   - el registro guarda el usuario en la tabla `usuarios` de Supabase, con la contraseña cifrada con BCrypt;
   - el login la compara ahí y entrega el JWT del backend, como antes.

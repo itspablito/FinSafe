@@ -6,10 +6,21 @@
 - PostgreSQL con una base de datos llamada `finsafe_db`
 
 ### Backend (puerto 8080)
+Los secretos no están en el repositorio: se pasan por variables de entorno.
+
+| Variable | Para qué | Si falta |
+|---|---|---|
+| `SPRING_DATASOURCE_PASSWORD` | Contraseña del PostgreSQL local (usuario `postgres`) | El backend no conecta con la base |
+| `JWT_SECRET` | Clave para firmar las sesiones (32 caracteres o más) | Usa una aleatoria: las sesiones se cierran al reiniciar |
+| `CORS_ORIGENES` | Orígenes permitidos, separados por comas | Solo `http://localhost:5173` y `:4173` |
+
 ```powershell
 cd backend
+$env:SPRING_DATASOURCE_PASSWORD = "<tu contraseña local>"
+$env:JWT_SECRET = "<una clave larga y aleatoria>"
 .\mvnw.cmd spring-boot:run
 ```
+En Linux o macOS: `export SPRING_DATASOURCE_PASSWORD=… JWT_SECRET=…` y `./mvnw spring-boot:run`.
 
 ### Frontend (puerto 5173)
 ```powershell
