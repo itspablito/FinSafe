@@ -27,7 +27,7 @@ se activa el perfil `supabase` y se pasan los datos de conexión por variables d
 (pídelos al líder del equipo; **nunca** se suben al repositorio):
 ```bash
 export SPRING_PROFILES_ACTIVE=supabase
-export SUPABASE_DB_HOST=aws-1-us-west-2.pooler.supabase.com SUPABASE_DB_USER=postgres.<id-del-proyecto>
+export SUPABASE_DB_HOST=aws-2-us-east-1.pooler.supabase.com SUPABASE_DB_USER=postgres.<id-del-proyecto>
 export SUPABASE_DB_PASSWORD=<contraseña de la base>
 cd backend && ./mvnw spring-boot:run
 ```

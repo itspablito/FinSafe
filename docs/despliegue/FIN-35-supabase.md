@@ -37,18 +37,26 @@ Verificado el 10/12: con la key publishable, `GET /rest/v1/usuarios` responde `4
 
 ## 3. Migración de los datos
 
-- La base del despliegue en el Redmi se copió a Supabase con `pg_dump --data-only`, con el backend detenido: 2 usuarios, 2 movimientos, 2 grupos, 3 integrantes y 1 presupuesto.
+- El proyecto de Supabase está en **us-east-1 (Virginia)**, la región de EE. UU. más cercana a Colombia. Se conecta por el *Session pooler* `aws-2-us-east-1.pooler.supabase.com`, porque la conexión directa es solo IPv6.
+- La base del despliegue en el Redmi se copió al proyecto vacío con `pg_dump --schema=public` (tablas y datos), con el backend detenido: 2 usuarios, 2 movimientos, 2 grupos, 3 integrantes y 1 presupuesto.
 - Las secuencias de los ids quedaron ajustadas.
 - La base local del Redmi se apagó, pero sus datos se conservan como respaldo.
+- Una primera prueba en un proyecto de us-west-2 (Oregón) se descartó por la latencia.
 
 ## 4. Rendimiento medido
 
-| Desde | Una consulta | Login | Registrar un movimiento |
-|---|---|---|---|
-| PC (Cali) | 170–200 ms | 0,25 s | 0,7 s |
-| Redmi, por el enlace público | 200–400 ms | 1,1–2,6 s | 1,8–3,5 s (a veces hasta 10 s) |
+Medido el 10/12 desde el Redmi, por el enlace público:
 
-El proyecto de Supabase está en **us-west-2 (Oregón)**. Cada acción de la app hace varias consultas, y en cada una se paga el viaje de ida y vuelta. Un proyecto en **us-east-1 (Virginia)** quedaría más cerca de Colombia.
+| Qué | Tiempo |
+|---|---|
+| Una consulta a la base (mediana) | ~200 ms (en Oregón eran ~380 ms) |
+| Página estática, sin base (solo el túnel) | 0,3–0,7 s |
+| Login | 1,0–3,5 s |
+| Registrar un movimiento | 2,9 s |
+| Listar los movimientos | 0,8–1,0 s |
+| Arranque del backend | ~100 s (Hibernate revisa el esquema a ~200 ms por consulta) |
+
+Cada acción de la app hace varias consultas y en cada una se paga el viaje de ida y vuelta. Buena parte del tiempo es del túnel público y del teléfono, no de Supabase.
 
 ## 5. Cómo probarlo
 
