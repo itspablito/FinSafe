@@ -21,6 +21,18 @@ npm run dev
 El frontend reenvía las llamadas `/api/*` al backend mediante el proxy de Vite
 (`frontend/vite.config.ts`), por lo que el backend debe estar corriendo.
 
+### Backend con la base de Supabase (FIN-35)
+La base oficial de FinSafe está en Supabase. Para usarla en vez de un PostgreSQL local,
+se activa el perfil `supabase` y se pasan los datos de conexión por variables de entorno
+(pídelos al líder del equipo; **nunca** se suben al repositorio):
+```bash
+export SPRING_PROFILES_ACTIVE=supabase
+export SUPABASE_DB_HOST=aws-1-us-west-2.pooler.supabase.com SUPABASE_DB_USER=postgres.<id-del-proyecto>
+export SUPABASE_DB_PASSWORD=<contraseña de la base>
+cd backend && ./mvnw spring-boot:run
+```
+Detalle en `docs/despliegue/FIN-35-supabase.md`.
+
 ### Pruebas de integración frontend–backend
 Con el backend y el frontend (`npm run dev`) en marcha:
 ```bash
