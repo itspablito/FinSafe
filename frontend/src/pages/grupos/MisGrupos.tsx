@@ -3,8 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { grupoService } from '../../api/grupoService'
 import CampoFormulario from '../../components/CampoFormulario'
 import Dialogo from '../../components/Dialogo'
+import EstadoVacio from '../../components/EstadoVacio'
 import Icono from '../../components/Icono'
 import { useAuth } from '../../context/AuthContext'
+import { useToast } from '../../context/ToastContext'
 import { useMisGrupos, type DatosGrupo } from '../../hooks/useGrupos'
 import { claveMes, formatearMoneda, nombreMes } from '../../utils/formato'
 import { gastosDelMes, iconoGrupo, textoIntegrantes } from '../../utils/grupos'
@@ -95,17 +97,13 @@ export default function MisGrupos() {
         </div>
 
         {!cargando && grupos.length === 0 && !error ? (
-          <div className="grupos-vacio">
-            <span className="grupo-tipo">
-              <Icono nombre="users" tamano={24} />
-            </span>
-            <h3>Aún no tienes grupos</h3>
-            <p>Crea uno para tu casa, un viaje o cualquier plan, o únete con el código que te compartan.</p>
-            <button type="button" className="boton-primario" onClick={() => setDialogo('crear')}>
-              <Icono nombre="plus" tamano={19} />
-              Crear grupo
-            </button>
-          </div>
+          <EstadoVacio
+            icono={<Icono nombre="users" tamano={24} />}
+            titulo="Aún no tienes grupos"
+            descripcion="Crea uno para tu casa, un viaje o cualquier plan, o únete con el código que te compartan."
+            textoAccion="+ Crear grupo"
+            onAccion={() => setDialogo('crear')}
+          />
         ) : (
           <div className="grupos-lista">
             {grupos.map((d, i) => {
@@ -177,6 +175,7 @@ export default function MisGrupos() {
 
 function DialogoCrear({ onCerrar, onCreado }: { onCerrar: () => void; onCreado: (id: number) => void }) {
   const { usuario } = useAuth()
+  const { mostrarToast } = useToast()
   const [nombre, setNombre] = useState('')
   const [error, setError] = useState<string>()
   const [enviando, setEnviando] = useState(false)
@@ -187,6 +186,7 @@ function DialogoCrear({ onCerrar, onCreado }: { onCerrar: () => void; onCreado: 
     setEnviando(true)
     try {
       const grupo = await grupoService.crear(usuario!.id, nombre.trim())
+      mostrarToast(`Grupo "${grupo.nombre}" creado correctamente.`, 'exito')
       onCreado(grupo.id)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo crear el grupo.')
@@ -233,6 +233,7 @@ function DialogoUnirse({
   onUnido: (id: number) => void
 }) {
   const { usuario } = useAuth()
+  const { mostrarToast } = useToast()
   const [codigo, setCodigo] = useState(codigoInicial)
   const [error, setError] = useState<string>()
   const [enviando, setEnviando] = useState(false)
@@ -245,6 +246,7 @@ function DialogoUnirse({
     setEnviando(true)
     try {
       const grupo = await grupoService.unirse(usuario!.id, limpio)
+      mostrarToast(`Te uniste al grupo "${grupo.nombre}".`, 'exito')
       onUnido(grupo.id)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo unir al grupo.')
