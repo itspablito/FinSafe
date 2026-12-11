@@ -73,6 +73,11 @@ describe('resumirMes', () => {
     expect(r.segmentos.map((s) => s.etiqueta)).toEqual(['Vivienda', 'Alimentación', 'Transporte', 'Otros'])
     expect(r.segmentos[3].valor).toBe(30)
   })
+
+  it('con cuatro categorías o menos no agrupa en "Otros"', () => {
+    const pocas = resumirMes(movimientos.slice(0, 4), { mes: 12, anio: 2026 })
+    expect(pocas.segmentos.map((s) => s.etiqueta)).toEqual(['Vivienda', 'Alimentación', 'Transporte'])
+  })
 })
 
 describe('porcentajeUsado', () => {
