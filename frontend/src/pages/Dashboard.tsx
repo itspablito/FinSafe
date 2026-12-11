@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AccionesPeriodo from '../components/AccionesPeriodo'
+import DialogoMovimientoRapido from '../components/DialogoMovimientoRapido'
+import EstadoVacio from '../components/EstadoVacio'
 import Icono from '../components/Icono'
 import PanelDona from '../components/PanelDona'
 import TarjetasResumen from '../components/TarjetasResumen'
@@ -18,8 +20,9 @@ export default function Dashboard() {
   const [hoy] = useState(() => new Date())
   const [periodo, setPeriodo] = useState<Periodo>({ mes: hoy.getMonth() + 1, anio: hoy.getFullYear() })
   const [pagina, setPagina] = useState(1)
+  const [abiertoRapido, setAbiertoRapido] = useState(false)
 
-  const { cargando, error, transacciones, presupuesto } = useDashboard(
+  const { cargando, error, transacciones, presupuesto, recargar } = useDashboard(
     usuario!.id,
     periodo.mes,
     periodo.anio,
@@ -51,7 +54,16 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <AccionesPeriodo periodo={periodo} onCambiar={cambiarPeriodo} movimientos={datos.delMes} />
+        <div className="dash-acciones-derecha">
+          <AccionesPeriodo periodo={periodo} onCambiar={cambiarPeriodo} movimientos={datos.delMes} />
+          <button
+            type="button"
+            className="btn-registro-rapido"
+            onClick={() => setAbiertoRapido(true)}
+          >
+            + Registrar movimiento
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -75,7 +87,13 @@ export default function Dashboard() {
           </div>
 
           {datos.delMes.length === 0 ? (
-            <p className="vacio">No hay movimientos en este mes.</p>
+            <EstadoVacio
+              icono={<Icono nombre="wallet" tamano={24} />}
+              titulo={`Sin movimientos en ${etiquetaPeriodo}`}
+              descripcion="Registra tus ingresos y gastos del mes para ver tu balance y el gráfico por categorías."
+              textoAccion="+ Registrar primer movimiento"
+              onAccion={() => setAbiertoRapido(true)}
+            />
           ) : (
             <>
               <table className="tabla">
@@ -153,6 +171,14 @@ export default function Dashboard() {
       </section>
 
       <p className="pie-dashboard">Tu dinero, en calma.</p>
+
+      {abiertoRapido && (
+        <DialogoMovimientoRapido
+          usuarioId={usuario!.id}
+          onCerrar={() => setAbiertoRapido(false)}
+          onGuardado={recargar}
+        />
+      )}
     </div>
   )
 }
