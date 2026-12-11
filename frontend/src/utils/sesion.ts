@@ -17,6 +17,19 @@ export function tokenValido(token: unknown): token is string {
   return typeof token === 'string' && token.length <= LARGO_MAX_TOKEN && PATRON_JWT.test(token)
 }
 
+/** Caracteres de un JWT: letras, dígitos, guion, guion bajo y punto */
+const caracterDeToken = (c: string) => /^[\w.-]$/.test(c)
+
+/**
+ * Token listo para guardar: valida el formato y además lo reconstruye carácter por
+ * carácter. Así lo guardado nunca es el mismo valor que llegó del servidor (S8475),
+ * igual que hace limpiarTexto con el nombre y el correo. null si no es un JWT válido.
+ */
+export function tokenSeguro(token: unknown): string | null {
+  if (!tokenValido(token)) return null
+  return Array.from(token).filter(caracterDeToken).join('')
+}
+
 /** Fuera: caracteres de control (U+0000–U+001F y U+007F) y los signos < > */
 const caracterPermitido = (c: string) => c >= ' ' && c !== '\u007f' && c !== '<' && c !== '>'
 
@@ -47,8 +60,9 @@ export function usuarioSeguro(datos: unknown): Usuario | null {
  */
 export function sesionSegura(r: LoginRespuesta, correoElectronico: string) {
   const usuario = usuarioSeguro({ id: r.usuarioId, nombre: r.nombre, correoElectronico })
-  if (!tokenValido(r.token) || !usuario) return null
-  return { token: r.token, usuario }
+  const token = tokenSeguro(r.token)
+  if (!token || !usuario) return null
+  return { token, usuario }
 }
 
 /** Lee el usuario guardado (JSON) y lo valida; null si falta, está corrupto o no pasa la validación */
